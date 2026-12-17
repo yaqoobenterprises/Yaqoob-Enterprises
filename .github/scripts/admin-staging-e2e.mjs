@@ -330,8 +330,13 @@ try {
   // Modify a record and run the actual owner-only restore RPC. 
   dataOrFail(await owner.from("services").update({ title: "MUTATED AFTER BACKUP" })
     .eq("id", createdService.id).select("id").single(), "Mutate before restoring");
+  const beforeRestore = dataOrFail(await owner.from("admin_snapshots").select("id"), "List snapshots before restore");
   const restore = await owner.rpc("restore_admin_snapshot", { target_snapshot_id: snapshot.id });
   assert.ifError(restore.error);
+  const safetySnapshots = dataOrFail(await owner.from("admin_snapshots").select("id,snapshot"), "List snapshots after direct RPC restore");
+  const newSafety = safetySnapshots.filter(row => !beforeRestore.some(previous => previous.id === row.id));
+  assert.equal(newSafety.length, 1, "Direct owner restore must create exactly one safety snapshot");
+  assert.equal(newSafety[0].snapshot.services.find(row => row.id === createdService.id).title, "MUTATED AFTER BACKUP", "Safety snapshot must capture the state immediately before restoration");
   const restoredService = dataOrFail(await owner.from("services")
     .select("title").eq("id", createdService.id).single(), "Read restored content");
   assert.equal(restoredService.title, "QA Edited Service", "Snapshot did not restore real database data");
