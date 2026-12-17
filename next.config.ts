@@ -2,7 +2,9 @@ import type { NextConfig } from "next";
 
 const isDevelopment = process.env.NODE_ENV === "development";
 const supabaseUrl = new URL(
-  process.env.NEXT_PUBLIC_SUPABASE_URL || "https://ienwbrrzsutbispaiymi.supabase.co",
+  process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+    ? process.env.NEXT_PUBLIC_SUPABASE_URL
+    : "http://127.0.0.1:9",
 );
 const supabaseProtocol = supabaseUrl.protocol === "http:" ? "http" : "https";
 const supabaseOrigin = `${supabaseProtocol}://${supabaseUrl.host}`;
@@ -13,6 +15,7 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   "frame-src 'self' https://www.google.com",
   "base-uri 'self'",
+  "frame-ancestors 'none'",
   "object-src 'none'",
   "form-action 'self'",
   `img-src 'self' data: blob: ${supabaseOrigin} https://images.unsplash.com https://www.googletagmanager.com https://*.google-analytics.com`,
@@ -83,6 +86,7 @@ const nextConfig: NextConfig = {
         headers: [
           { key: "Content-Security-Policy", value: contentSecurityPolicy },
           { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],

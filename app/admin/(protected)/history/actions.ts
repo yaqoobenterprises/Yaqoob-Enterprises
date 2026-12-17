@@ -9,7 +9,7 @@ import {
   parseBackupId,
   parseBackupLabel,
 } from "@/lib/admin-history-fields";
-import { requireAdmin } from "@/lib/admin";
+import { requireAdmin, requireOwner } from "@/lib/admin";
 
 type AdminSupabase = Awaited<ReturnType<typeof requireAdmin>>["supabase"];
 
@@ -58,7 +58,7 @@ async function createSnapshot(formData: FormData) {
 }
 
 async function restoreSnapshot(formData: FormData) {
-  const { supabase, user } = await requireAdmin();
+  const { supabase } = await requireOwner();
   const snapshotId = parseBackupId(formData.get("id"));
 
   // Fail closed before writing the safety backup or calling the destructive restore RPC.
@@ -68,19 +68,14 @@ async function restoreSnapshot(formData: FormData) {
   if (!data) throw new Error("Backup not found. Refresh the page.");
   assertRestorableBackup(data.snapshot);
 
-  await saveSnapshot(
-    supabase,
-    user.id,
-    "Safety backup before restore · " + new Date().toLocaleString("en-PK", { timeZone: "Asia/Karachi" }),
-  );
-
+  // The owner RPC captures the safety backup in the same transaction as restore.
   const restored = await supabase.rpc("restore_admin_snapshot", { target_snapshot_id: snapshotId });
   if (restored.error) throw new Error(restored.error.message);
   refreshAdminAndSite();
 }
 
 async function deleteSnapshot(formData: FormData) {
-  const { supabase } = await requireAdmin();
+  const { supabase } = await requireOwner();
   const snapshotId = parseBackupId(formData.get("id"));
   const { data, error } = await supabase.from("admin_snapshots")
     .delete().eq("id", snapshotId).select("id").maybeSingle();
@@ -90,7 +85,7 @@ async function deleteSnapshot(formData: FormData) {
 }
 
 async function rollbackEntry(formData: FormData) {
-  const { supabase } = await requireAdmin();
+  const { supabase } = await requireOwner();
   const auditId = parseAuditId(formData.get("id"));
   const { error } = await supabase.rpc("rollback_admin_audit", { target_audit_id: auditId });
   if (error) throw new Error(error.message);
@@ -99,6 +94,7 @@ async function rollbackEntry(formData: FormData) {
 
 function safeError(error: unknown): string {
   const message = error instanceof Error ? error.message : "";
+  if (message === "Owner access required.") return message;
   if (/^(Backup name must|Backup reference is invalid|History entry is invalid|Backup could not confirm all|This backup format is invalid|This backup version is unsupported|This backup is missing|The backup could not be saved|The selected backup could not be checked|Backup not found|This backup could not be deleted)/.test(message)) {
     return message;
   }

@@ -72,7 +72,8 @@ function formatChangedFields(fields: string[]) {
 }
 
 export default async function AdminHistoryPage() {
-  const { supabase } = await requireAdmin();
+  const { supabase, profile } = await requireAdmin();
+  const isOwner = profile.role === "owner";
   const [{ data: history, error: historyError }, { data: snapshots, error: snapshotsError }] = await Promise.all([
     supabase
       .from("admin_audit_log")
@@ -113,7 +114,7 @@ export default async function AdminHistoryPage() {
         <div className="admin-history-row__action">
           {reverted ? (
             <span className="admin-state is-hidden">Undone</span>
-          ) : !canUndoAdminAudit(entry.table_name, entry.operation) ? (
+          ) : !isOwner || !canUndoAdminAudit(entry.table_name, entry.operation) ? (
             <span className="admin-state is-hidden" title="This record is read-only in the history tool.">View only</span>
           ) : (
             <AdminActionForm action={rollbackEntryWithFeedback}>
@@ -186,7 +187,7 @@ export default async function AdminHistoryPage() {
           {backupRows.map((backup) => (
             <article className="admin-backup-row" key={backup.id}>
               <div><strong>{backup.label}</strong><small>{new Date(backup.created_at).toLocaleString("en-PK", { timeZone: "Asia/Karachi" })}</small></div>
-              <div className="admin-backup-actions">
+              {isOwner && <div className="admin-backup-actions">
                 <AdminActionForm action={restoreSnapshotWithFeedback}>
                   <input type="hidden" name="id" value={backup.id} />
                   <AdminSubmitButton
@@ -201,7 +202,7 @@ export default async function AdminHistoryPage() {
                   <input type="hidden" name="id" value={backup.id} />
                   <AdminDeleteButton label="Delete" confirmMessage={`Permanently delete backup “${backup.label}”? This cannot be undone.`} />
                 </AdminActionForm>
-              </div>
+              </div>}
             </article>
           ))}
           {backupRows.length === 0 && <div className="admin-empty-state admin-empty-state--compact"><DatabaseBackup size={21} /><p>No backups yet.</p></div>}
