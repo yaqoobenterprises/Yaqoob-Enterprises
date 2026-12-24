@@ -1,103 +1,48 @@
 import Link from "next/link";
-import { ArrowRight, MapPin, Phone, Navigation } from "lucide-react";
-import type { BusinessSettings, GalleryImage } from "@/lib/types";
-import { StitchShopLoop } from "./stitch-shop-loop";
-import { PrintPreview } from "./print-preview";
+import { Navigation } from "lucide-react";
+import type { BusinessSettings } from "@/lib/types";
+import { SHOP_DIRECTIONS_URL } from "@/lib/business-links";
 import { BrandIcon } from "./brand-icon";
 import { TrackedLink } from "./tracked-link";
-import { SHOP_DIRECTIONS_URL } from "@/lib/business-links";
-import styles from "./customer-site.module.css";
+import { PrintHero } from "./press/print-hero";
 
 interface StitchHeroProps {
   settings: BusinessSettings;
   statusText: string;
   locationLabel: string;
-  gallery: GalleryImage[];
 }
 
-export function StitchHero({
-  settings,
-  statusText,
-  locationLabel,
-  gallery,
-}: StitchHeroProps) {
+// Runs before first paint so visitors at night never see a daytime flash.
+const lightScript = `(function(s){try{var h=+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",hourCycle:"h23"}).format(new Date());if(h<6||h>=18)s.parentElement.dataset.light="night"}catch(e){}})(document.currentScript)`;
+
+export function StitchHero({ settings, statusText, locationLabel }: StitchHeroProps) {
   const phone = settings.phone_e164 || "+923492568864";
-  const hasGallery = gallery.some((image) => image.is_active);
+  const allDay = statusText.includes("24 hours");
+  const area = locationLabel.split(",")[0];
   const whatsappLink = `https://wa.me/${(settings.whatsapp_e164 || phone).replace(/\+/g, "")}?text=${encodeURIComponent(`Hello ${settings.business_name}, I want to send a document or inquire about a service. My requirement is: `)}`;
 
   return (
-    <section id="hero-section" className={styles.hero} data-purpose="hero">
-      <div className={`public-container ${styles.heroGrid}`}>
-        <div className={styles.heroCopy}>
-          <div id="hero-location-pill" className={styles.status}>
-            <span>
-              <i
-                className={`${styles.dot} ${statusText.startsWith("Open now") ? styles.open : ""}`}
-                aria-hidden="true"
-              />
-              {statusText || "Check hours on WhatsApp"}
-            </span>
-            <span>
-              <MapPin size={14} aria-hidden="true" />
-              {locationLabel}
-            </span>
-          </div>
-          <h1 className={styles.title}>
-            Printing &amp; photocopying in Karachi
-          </h1>
-          <p className={styles.lead}>
-            Notes, colour prints, photos &amp; NADRA e-Sahulat. Send your file;
-            collect or request local delivery.
+    <section id="hero-section" className="hero-press" data-light="day" suppressHydrationWarning>
+      <script dangerouslySetInnerHTML={{ __html: lightScript }} />
+      <div className="wrap hero-press__grid">
+        <div className="hero-press__copy">
+          <h1>{allDay ? "Printing and photocopying, 3 pm or 3 am" : "Printing and photocopying in Karachi"}</h1>
+          <p>
+            Send your file on WhatsApp, then collect it from our shop in {area} or ask for local delivery.
           </p>
-          <div
-            className={`mobile-hero-actions flex items-center gap-3 ${styles.actions}`}
-          >
-            <TrackedLink
-              id="hero-call-btn"
-              eventName="call_click"
-              href={`tel:${phone}`}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 font-semibold rounded-xl border border-slate-300"
-            >
-              <Phone size={16} aria-hidden="true" />
-              Call
+          <div className="hero-press__actions">
+            <TrackedLink id="hero-whatsapp-cta" className="btn btn--key btn--big" eventName="whatsapp_click" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+              <BrandIcon name="whatsapp" size={20} badge={false} /> Send a file on WhatsApp
             </TrackedLink>
-            <TrackedLink
-              id="hero-whatsapp-cta"
-              eventName="whatsapp_click"
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 font-semibold rounded-xl"
-            >
-              <BrandIcon name="whatsapp" size={17} badge={false} />
-              <span>Send a file on WhatsApp</span>
-            </TrackedLink>
-            <TrackedLink
-              id="hero-directions-cta"
-              eventName="directions_click"
-              href={SHOP_DIRECTIONS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 font-semibold rounded-xl border border-slate-300"
-            >
-              <Navigation size={16} aria-hidden="true" />
-              Directions
+            <TrackedLink id="hero-directions-cta" className="btn btn--line btn--big" eventName="directions_click" href={SHOP_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">
+              <Navigation size={18} aria-hidden="true" /> Directions
             </TrackedLink>
           </div>
-          <Link href="/rates" className={styles.rateLink}>
-            View printing rates <ArrowRight size={15} aria-hidden="true" />
-          </Link>
+          <p className="hero-press__status">
+            {statusText.replace(" · ", ", ")}. <Link href="/rates">A4 photocopy Rs. 10, print Rs. 15</Link>
+          </p>
         </div>
-        <div className={styles.visual}>
-          {hasGallery ? (
-            <StitchShopLoop
-              galleryImages={gallery}
-              locationLabel={locationLabel}
-            />
-          ) : (
-            <PrintPreview />
-          )}
-        </div>
+        <PrintHero signLine={allDay ? "OPEN 24 HOURS" : "AKHTAR COLONY"} />
       </div>
     </section>
   );

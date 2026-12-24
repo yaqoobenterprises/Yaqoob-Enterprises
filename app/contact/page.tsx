@@ -1,10 +1,7 @@
 import { getOpeningHoursSpecification } from "@/lib/business-hours";
 import type { Metadata } from "next";
-import {
-  Phone,
-  Navigation,
-  Clock,
-} from "lucide-react";
+import { Phone, Navigation } from "lucide-react";
+import { PageHead } from "@/components/press/page-head";
 import { StitchHeader } from "@/components/stitch-header";
 import { StitchFooter } from "@/components/stitch-footer";
 import { StitchFloatingActions } from "@/components/stitch-floating-actions";
@@ -86,7 +83,7 @@ export default async function ContactPage() {
   };
 
   return (
-    <div className="public-site min-h-screen bg-white text-slate-900 pb-20 md:pb-0">
+    <div className="press">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbsSchema) }}
@@ -99,103 +96,42 @@ export default async function ContactPage() {
       <StitchHeader settings={settings} statusText={statusText} />
 
       <main id="main-content">
-        {/* Page Hero */}
-        <section className="bg-slate-50 border-b border-slate-200 py-10 sm:py-14">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-<h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                Contact and directions
-              </h1>
+        <PageHead title="Contact and directions" ink="key">
+          <p>{exactAddress}</p>
+          <CopyableAddress address={exactAddress} />
+          <div className="page-head__actions">
+            <TrackedLink eventName="directions_click" href={directionsUrl} rel="noopener noreferrer" target="_blank" className="btn btn--yellow btn--big">
+              <Navigation size={18} aria-hidden="true" /> Get directions
+            </TrackedLink>
+            <TrackedLink eventName="call_click" href={callUrl} className="btn btn--line btn--big">
+              <Phone size={18} aria-hidden="true" /> {settings.phone_display || phone}
+            </TrackedLink>
+            <TrackedLink eventName="whatsapp_click" href={whatsappUrl} rel="noopener noreferrer" target="_blank" className="btn btn--line btn--big">
+              <BrandIcon name="whatsapp" size={18} badge={false} /> WhatsApp
+            </TrackedLink>
+          </div>
+        </PageHead>
 
+        <section className="band hours">
+          <div className="wrap directory__group">
+            <h2>Opening hours</h2>
+            <div>
+              {hours.length > 0 ? (
+                <dl>
+                  {formatGroupedHours(hours).map((group) => (
+                    <div key={group.label}>
+                      <dt>{group.label}</dt>
+                      <dd>{group.time}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <p>Please message us to confirm today’s hours.</p>
+              )}
+              <p>Local delivery is available. Confirm your area and charges on WhatsApp before ordering.</p>
             </div>
           </div>
         </section>
-
-        {/* Primary Contact Cards Grid */}
-        <section className="py-12 bg-white border-b border-slate-200">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 gap-6 items-start">
-              {/* Left Column: Business Details & CTAs */}
-              <div className="space-y-6">
-                {/* Physical Location Card */}
-                <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#0E7490] block mb-1">
-                    Physical Address
-                  </span>
-                    <h2 className="text-xl sm:text-2xl font-black text-slate-900">
-                    {settings.business_name}
-                  </h2>
-
-                  <div className="mt-3 text-sm text-slate-700 leading-relaxed">
-                    <p className="text-slate-700">{exactAddress}</p>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                    <CopyableAddress address={exactAddress} />
-                  </div>
-
-                  {/* 3 Prominent CTAs: CALL NOW, WHATSAPP, GET DIRECTIONS */}
-                  <div className="mobile-hero-actions grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 mt-4 border-t border-slate-200">
-                    <TrackedLink
-                      eventName="call_click"
-                      href={callUrl} className="inline-flex items-center justify-center gap-2 py-3.5 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition active:scale-95 text-center">
-                      <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                        <span>{settings.phone_display || phone}</span>
-                    </TrackedLink>
-
-                    <TrackedLink
-                      eventName="whatsapp_click"
-                      href={whatsappUrl}
-                      rel="noopener noreferrer"
-                      target="_blank" className="inline-flex items-center justify-center gap-2 py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition active:scale-95 text-center">
-                      <BrandIcon name="whatsapp" size={16} badge={false} />
-                        <span>WhatsApp</span>
-                    </TrackedLink>
-
-                    <TrackedLink
-                      eventName="directions_click"
-                      href={directionsUrl}
-                      rel="noopener noreferrer"
-                      target="_blank" className="inline-flex items-center justify-center gap-2 py-3.5 px-4 bg-white hover:bg-slate-100 text-slate-800 font-bold text-xs sm:text-sm rounded-xl border border-slate-300 shadow-sm transition active:scale-95 text-center">
-                      <Navigation className="w-4 h-4 text-[#0E7490] shrink-0" />
-                        <span>Directions</span>
-                    </TrackedLink>
-                  </div>
-                </div>
-
-                {/* Operating Hours Card */}
-                <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
-                  <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                      <Clock className="w-5 h-5 text-[#0E7490]" />
-                      <span>Opening Hours</span>
-                    </h3>
-                    <span className={`text-xs font-bold px-3 py-1 rounded-full border ${statusText.startsWith("Open now") ? "text-emerald-700 bg-emerald-50 border-emerald-200" : "text-slate-700 bg-slate-100 border-slate-200"}`}>
-                      {statusText || "Hours available on WhatsApp"}
-                    </span>
-                  </div>
-
-                  <div className="divide-y divide-slate-200 text-xs sm:text-sm">
-                    {hours && hours.length > 0 ? (
-                      formatGroupedHours(hours).map((group) => (
-                        <div key={group.label} className="py-2.5 flex justify-between">
-                          <span className="font-semibold text-slate-800">{group.label}</span>
-                          <span className="font-bold text-slate-900">{group.time}</span>
-                        </div>
-                      ))
-                    ) : (
-                      <p className="py-2.5 text-slate-600">
-                        Please message us to confirm today’s hours.
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </section>
-
       </main>
 
       <StitchFooter settings={settings} statusText={statusText} />

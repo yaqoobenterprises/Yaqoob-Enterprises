@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { ServiceIcon } from "@/components/service-icon";
+import { PageHead } from "@/components/press/page-head";
 import { PublicDataNotice } from "@/components/public-data-notice";
 import { StitchFooter } from "@/components/stitch-footer";
 import { StitchHeader } from "@/components/stitch-header";
@@ -94,7 +93,7 @@ export default async function ServiceCategoryPage({ params }: { params: Promise<
   };
 
   return (
-    <div className="public-site public-site--cms-service">
+    <div className="press">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbData) }}
@@ -106,44 +105,25 @@ export default async function ServiceCategoryPage({ params }: { params: Promise<
       <StitchHeader settings={site.settings} statusText={statusText} />
       {site.isFallback && <PublicDataNotice />}
       <main id="main-content">
-        <section className="page-hero page-hero--service">
-          <div className="page-hero__pattern" aria-hidden="true" />
-          <div className="container page-hero__grid">
-            <div className="page-hero__content">
-              <Link className="back-link service-back-link" href="/services">
-                <ArrowLeft className="service-back-link__icon" size={18} aria-hidden="true" />
-                <span>All services</span>
-              </Link>
-              <div className="page-hero__icon"><ServiceIcon iconKey={category.icon_key} size={30} /></div>
-              <h1>{seo.heading}</h1>
-            </div>
-          </div>
-        </section>
+        <PageHead title={seo.heading} ink={category.slug === "biometric" ? "key" : "cyan"} figure={category.slug === "printing-photos" ? "printing" : category.slug === "biometric" ? "nadra-esahulat" : undefined}>
+          <p>{category.description}</p>
+          <p><Link className="link" href="/services">All services</Link></p>
+        </PageHead>
 
-        <section className="section section--service-list">
-          <div className="container service-detail-grid service-detail-grid--premium">
-            <div className="service-list service-list--premium">
-              <div className="service-list__intro">
-                <h2>Available services</h2>
-              </div>
-
-              {category.services?.map((service) => {
-                return (
-                  <article className="service-detail-card service-detail-card--premium" key={service.id}>
-                    <div className="service-detail-card__head service-detail-card__head--premium">
-                      <div>
-                        {service.status !== "active" && <span className={`status status--${service.status}`}>{site.isFallback ? "Confirm availability" : statusLabel(service.status)}</span>}
-                        <h2>{service.title}</h2>
-                      </div>
-                    </div>
-                    <Link className="service-detail-link" href={`/services/${category.slug}/${service.slug}`}>
-                      Full service details <ArrowRight size={14} />
-                    </Link>
-                  </article>
-                );
-              })}
-            </div>
-
+        <section className="band directory">
+          <div className="wrap directory__group">
+            <h2>Available services</h2>
+            <ul>
+              {category.services?.map((service) => (
+                <li key={service.id}>
+                  <Link className="service-detail-link" href={`/services/${category.slug}/${service.slug}`}>
+                    <h3>{service.title}</h3>
+                    {service.status !== "active" && <span className="tag">{site.isFallback ? "Confirm availability" : statusLabel(service.status)}</span>}
+                    {service.short_description && <p>{service.short_description}</p>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>

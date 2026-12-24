@@ -23,25 +23,9 @@ export function CopyableAddress({ address }: CopyableAddressProps) {
   };
 
   return (
-    <div className="flex items-center gap-2">
-      <button
-        type="button"
-        onClick={handleCopy}
-        className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 transition active:scale-95"
-        title="Copy address to clipboard"
-      >
-        {copied ? (
-          <>
-            <Check className="w-3.5 h-3.5 text-emerald-600" />
-            <span className="text-emerald-700">Copied!</span>
-          </>
-        ) : (
-          <>
-            <Copy className="w-3.5 h-3.5 text-slate-500" />
-            <span>Copy Address</span>
-          </>
-        )}
-      </button>
-    </div>
+    <button type="button" className="link copy-address" onClick={handleCopy}>
+      {copied ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
+      <span aria-live="polite">{copied ? "Address copied" : "Copy address"}</span>
+    </button>
   );
 }

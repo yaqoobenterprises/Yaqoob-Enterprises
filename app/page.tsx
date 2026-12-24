@@ -53,7 +53,7 @@ export default async function HomePage() {
   const locationLabel = businessLocationLabel(settings.address);
 
   return (
-    <div id="home-page" className="public-site min-h-screen bg-white text-slate-900 selection:bg-[#0E7490] selection:text-white pb-20 md:pb-0">
+    <div id="home-page" className="press">
       <LocalBusinessSchema
         settings={settings}
         hours={hours}
@@ -71,12 +71,11 @@ export default async function HomePage() {
           settings={settings}
           statusText={hoursText}
           locationLabel={locationLabel}
-          gallery={gallery}
         />
         <StitchServices categories={categories} />
-        <RatesPreview />
         <StitchQuickRequest settings={settings} services={services} />
-        <StitchVisitShop settings={settings} statusText={hoursText} hours={hours} />
+        <RatesPreview settings={settings} />
+        <StitchVisitShop settings={settings} statusText={hoursText} hours={hours} gallery={gallery} locationLabel={locationLabel} />
       </main>
 
       <StitchFooter settings={settings} statusText={hoursText} />
