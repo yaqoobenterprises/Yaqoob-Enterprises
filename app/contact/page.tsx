@@ -1,6 +1,7 @@
-import { getOpeningHoursSpecification } from "@/lib/business-hours";
+import { getOpeningHoursSpecification, getTodayPeriods } from "@/lib/business-hours";
 import type { Metadata } from "next";
 import { Phone, Navigation } from "lucide-react";
+import { OpenDial } from "@/components/press/open-dial";
 import { PageHead } from "@/components/press/page-head";
 import { StitchHeader } from "@/components/stitch-header";
 import { StitchFooter } from "@/components/stitch-footer";
@@ -96,7 +97,7 @@ export default async function ContactPage() {
       <StitchHeader settings={settings} statusText={statusText} />
 
       <main id="main-content">
-        <PageHead title="Contact and directions" ink="key">
+        <PageHead title="Contact and directions" ink="key" aside={<OpenDial periods={getTodayPeriods(hours)} summary={statusText || "Opening hours"} />}>
           <p>{exactAddress}</p>
           <CopyableAddress address={exactAddress} />
           <div className="page-head__actions">

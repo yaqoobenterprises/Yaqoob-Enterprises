@@ -22,7 +22,7 @@ const rupees = new Intl.NumberFormat("en-US");
 
 export function PriceDesk({ whatsappNumber, businessName }: { whatsappNumber: string; businessName: string }) {
   const [choice, setChoice] = useState(featuredRates[0].label);
-  const [typed, setTyped] = useState("30");
+  const [typed, setTyped] = useState("100");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<StackStage | null>(null);
   const item = featuredRates.find((rate) => rate.label === choice) ?? featuredRates[0];
@@ -52,7 +52,10 @@ export function PriceDesk({ whatsappNumber, businessName }: { whatsappNumber: st
         try {
           const { createStackStage } = await import("./stack-stage");
           if (cancelled) return;
-          const stage = createStackStage(canvas, window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+          const stage = createStackStage(canvas, window.matchMedia("(prefers-reduced-motion: reduce)").matches, () => {
+            navigator.vibrate?.(10);
+            setTyped(String(Math.min(500, latest.current.count + 10)));
+          });
           stageRef.current = stage;
           stage.update(latest.current.count, latest.current.kind);
           stage.setActive(true);
@@ -100,6 +103,7 @@ export function PriceDesk({ whatsappNumber, businessName }: { whatsappNumber: st
         <div className="price-pile">
           <canvas ref={canvasRef} role="img" aria-label={`A pile of ${count} ${count === 1 ? look.unit : look.units}`} />
           <p>{look.tall && count >= 100 ? `About ${(count * 0.01).toFixed(count % 100 ? 1 : 0)} cm of paper${count === 500 ? ", a full ream" : ""}` : `${count} ${count === 1 ? look.unit : look.units}`}</p>
+          <small>{count < 500 ? `Tap the pile to add 10 ${look.units}` : "That’s the whole ream"}</small>
         </div>
 
         <div className="price-total">

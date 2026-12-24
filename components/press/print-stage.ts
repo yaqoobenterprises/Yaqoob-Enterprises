@@ -2,6 +2,7 @@ import {
   BufferAttribute,
   BoxGeometry,
   CanvasTexture,
+  CatmullRomCurve3,
   Color,
   CylinderGeometry,
   DirectionalLight,
@@ -16,9 +17,11 @@ import {
   PlaneGeometry,
   PMREMGenerator,
   PointLight,
+  Raycaster,
   Scene,
   ShadowMaterial,
   SRGBColorSpace,
+  Vector2,
   Vector3,
   VSMShadowMap,
   WebGLRenderer,
@@ -53,6 +56,8 @@ type Sheet = {
 
 export type PrintStage = {
   print: (job: SheetJob) => Promise<void>;
+  /** Folds the page on show into a paper plane and lets it go. */
+  fly: () => Promise<void>;
   setNight: (night: boolean) => void;
   setActive: (active: boolean) => void;
   dispose: () => void;
@@ -60,7 +65,7 @@ export type PrintStage = {
 
 export function createPrintStage(
   canvas: HTMLCanvasElement,
-  options: { signLine: string; still: boolean; night: boolean },
+  options: { signLine: string; still: boolean; night: boolean; onSheetTap: () => void },
 ): PrintStage {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.outputColorSpace = SRGBColorSpace;
@@ -234,7 +239,33 @@ export function createPrintStage(
     return (x, y, target) => target.set(-1.85 + (x * cos - y * sin) * 0.7, height, 3.05 - (x * sin + y * cos) * 0.7);
   };
 
+  const forward = new Vector3();
+  const side = new Vector3();
+  const lift = new Vector3();
+  const middle = new Vector3();
+  const up = new Vector3(0, 1, 0);
+
+  /** A dart: narrow at the nose, keel folded down, wings slightly raised. */
+  function plane(path: CatmullRomCurve3, progress: () => number): Pose {
+    return (x, y, target) => {
+      const along = progress();
+      path.getPointAt(along, middle);
+      path.getTangentAt(along, forward);
+      side.crossVectors(forward, up).normalize();
+      lift.crossVectors(side, forward).applyAxisAngle(forward, Math.sin(along * Math.PI) * 0.7);
+      side.crossVectors(forward, lift).normalize();
+      const half = PAGE_W / 2;
+      const taper = 1 - ((y + PAGE_L / 2) / PAGE_L) * 0.96;
+      const out = Math.abs(x) / half;
+      const wing = Math.sign(x) * Math.max(0, out - 0.25) * half * taper;
+      const drop = -(0.25 - Math.min(out, 0.25)) * half * 1.5 * taper + Math.abs(wing) * 0.22;
+      return target.copy(middle).addScaledVector(forward, y * 0.85).addScaledVector(side, wing).addScaledVector(lift, drop);
+    };
+  }
+
   const sheets: Sheet[] = [];
+  let showing: Sheet | null = null;
+  let flight: null | { sheet: Sheet; start: number; resolve: () => void } = null;
   const a = new Vector3();
   const b = new Vector3();
 
@@ -261,7 +292,7 @@ export function createPrintStage(
     const texture = new CanvasTexture(surface);
     texture.colorSpace = SRGBColorSpace;
     texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    const geometry = new PlaneGeometry(PAGE_W, PAGE_L, 6, ROWS);
+    const geometry = new PlaneGeometry(PAGE_W, PAGE_L, 8, ROWS);
     const mesh = new Mesh(
       geometry,
       new MeshStandardMaterial({ map: texture, roughness: 0.9, side: DoubleSide, envMapIntensity: 0.55, emissive: "#ffffff", emissiveMap: texture, emissiveIntensity: 0.1 }),
@@ -288,6 +319,7 @@ export function createPrintStage(
   let tilt = 0;
   let tiltTarget = 0;
   let clock = 0;
+  let passed = 0;
   let last = 0;
   let frame = 0;
   let active = false;
@@ -300,12 +332,12 @@ export function createPrintStage(
 
   function light() {
     const day = 1 - night;
-    hemisphere.intensity = mix(0.62, 0.32, night);
+    hemisphere.intensity = mix(0.6, 0.32, night);
     hemisphere.color.lerpColors(new Color("#ffffff"), new Color("#7d8cff"), night);
     hemisphere.groundColor.lerpColors(new Color("#8fdcf7"), new Color("#141d6b"), night);
-    sun.intensity = mix(1.55, 0.75, night);
+    sun.intensity = mix(2.75, 0.75, night);
     sun.color.lerpColors(new Color("#fffdf6"), new Color("#93a2ff"), night);
-    scene.environmentIntensity = mix(0.42, 0.24, night);
+    scene.environmentIntensity = mix(0.2, 0.24, night);
     signMaterial.emissiveIntensity = night * 0.95;
     signGlow.intensity = night * 11;
     signMaterial.color.setScalar(mix(1, 0.12, night));
@@ -343,8 +375,10 @@ export function createPrintStage(
 
   function draw() {
     light();
-    root.rotation.y = turn;
-    root.rotation.x = tilt;
+    // Scrolling past the hero swings the printer round, as if you were walking by it.
+    root.rotation.y = turn - passed * 0.75;
+    root.rotation.x = tilt + passed * 0.16;
+    root.position.y = -passed * 0.5;
     renderer.render(scene, camera);
   }
 
@@ -356,6 +390,8 @@ export function createPrintStage(
     night += (nightTarget - night) * Math.min(1, delta * 4);
     turn += (turnTarget - turn) * Math.min(1, delta * 5);
     tilt += (tiltTarget - tilt) * Math.min(1, delta * 5);
+    const gone = options.still ? 0 : clamp(-canvas.getBoundingClientRect().top / (canvas.clientHeight || 1));
+    passed += (gone - passed) * Math.min(1, delta * 8);
     sign.rotation.z = options.still ? 0 : Math.sin(clock * 0.9) * 0.012;
 
     if (job) {
@@ -380,6 +416,7 @@ export function createPrintStage(
       }
       if (fed >= 1) {
         const { sheet, resolve } = job;
+        showing = sheet;
         sheet.to = present;
         sheet.start = clock;
         sheet.duration = options.still ? 0.001 : 1.05;
@@ -395,6 +432,15 @@ export function createPrintStage(
       shape(sheet, amount);
       if (amount >= 1) sheet.done = true;
     });
+    if (flight) {
+      if (flight.sheet.done) shape(flight.sheet, 1);
+      if (clock - flight.start > 2.9) {
+        removeSheet(flight.sheet);
+        sheets.splice(sheets.indexOf(flight.sheet), 1);
+        flight.resolve();
+        flight = null;
+      }
+    }
     draw();
   }
 
@@ -411,9 +457,10 @@ export function createPrintStage(
   }
 
   // Dragging turns the printer; moving the mouse nudges it.
-  let drag: null | { x: number; turn: number } = null;
+  let drag: null | { x: number; turn: number; time: number } = null;
+  const ray = new Raycaster();
   const onDown = (event: PointerEvent) => {
-    drag = { x: event.clientX, turn: turnTarget };
+    drag = { x: event.clientX, turn: turnTarget, time: event.timeStamp };
     canvas.setPointerCapture(event.pointerId);
   };
   const onMove = (event: PointerEvent) => {
@@ -426,7 +473,15 @@ export function createPrintStage(
     turnTarget = -0.1 + ((event.clientX - box.left) / box.width - 0.5) * 0.26;
     tiltTarget = ((event.clientY - box.top) / box.height - 0.5) * 0.06;
   };
-  const onUp = () => { drag = null; };
+  const onUp = (event: PointerEvent) => {
+    const tapped = drag && Math.abs(event.clientX - drag.x) < 8 && event.timeStamp - drag.time < 450;
+    drag = null;
+    if (!tapped || !showing?.done || event.type !== "pointerup") return;
+    const box = canvas.getBoundingClientRect();
+    ray.setFromCamera(new Vector2(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2), camera);
+    showing.mesh.geometry.computeBoundingSphere();
+    if (ray.intersectObject(showing.mesh).length) options.onSheetTap();
+  };
   canvas.addEventListener("pointerdown", onDown);
   canvas.addEventListener("pointermove", onMove);
   canvas.addEventListener("pointerup", onUp);
@@ -438,13 +493,13 @@ export function createPrintStage(
   return {
     print(next) {
       if (job || disposed) return Promise.resolve();
-      const showing = sheets.at(-1);
       if (showing) {
         showing.from = present;
         showing.to = pile(printed);
         showing.start = clock;
         showing.duration = options.still ? 0.001 : 0.95;
         showing.done = false;
+        showing = null;
       }
       while (sheets.length > 7) removeSheet(sheets.shift() as Sheet);
       const sheet = newSheet(next);
@@ -453,6 +508,26 @@ export function createPrintStage(
       return new Promise((resolve) => {
         job = { sheet, start: clock, resolve, shown: -1 };
       });
+    },
+    fly() {
+      if (!showing || job || flight || disposed || options.still) return Promise.resolve();
+      const sheet = showing;
+      showing = null;
+      const at = (x: number, y: number, z: number) =>
+        presentCentre.clone().addScaledVector(presentRight, x).addScaledVector(presentUp, y).addScaledVector(presentNormal, z);
+      const narrow = camera.aspect < 1.05;
+      const path = new CatmullRomCurve3(
+        narrow
+          ? [at(0, 0, 0), at(-1.1, 0.7, 0.9), at(-2.6, 1.9, 0.2), at(-2, 3.3, -1.6), at(0.6, 3.9, -3), at(5, 6, -5)]
+          : [at(0, 0, 0), at(-1.6, 0.3, 1), at(-4, 1.2, 0.6), at(-4.6, 3, -1.4), at(-1, 3.7, -3), at(7, 5.6, -5)],
+      );
+      const start = clock;
+      sheet.from = present;
+      sheet.to = plane(path, () => ease(clamp((clock - start - 0.35) / 2.5)) * 0.999);
+      sheet.start = clock;
+      sheet.duration = 0.6;
+      sheet.done = false;
+      return new Promise((resolve) => { flight = { sheet, start, resolve }; });
     },
     setNight(next) {
       nightTarget = next ? 1 : 0;

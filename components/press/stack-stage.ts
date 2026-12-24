@@ -29,7 +29,7 @@ export type StackStage = {
 };
 
 /** A pile of paper with one real slab per sheet, up to a full ream of 500. */
-export function createStackStage(canvas: HTMLCanvasElement, still: boolean): StackStage {
+export function createStackStage(canvas: HTMLCanvasElement, still: boolean, onTap: () => void): StackStage {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.shadowMap.enabled = true;
@@ -150,7 +150,10 @@ export function createStackStage(canvas: HTMLCanvasElement, still: boolean): Sta
     turnGoal = drag.turn - ((event.clientX - drag.x) / canvas.clientWidth) * 3;
     wake();
   };
-  const onUp = () => { drag = null; };
+  const onUp = (event: PointerEvent) => {
+    if (drag && event.type === "pointerup" && Math.abs(event.clientX - drag.x) < 8) onTap();
+    drag = null;
+  };
   canvas.addEventListener("pointerdown", onDown);
   canvas.addEventListener("pointermove", onMove);
   canvas.addEventListener("pointerup", onUp);

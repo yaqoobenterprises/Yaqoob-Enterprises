@@ -42,6 +42,12 @@ export function StitchQuickRequest({
     ? userService
     : defaultService;
 
+  const message = [
+    "Hello Yaqoob Enterprises, I need help with " + selectedService + ".",
+    "Name: " + userName.trim(),
+    "Requirement: " + userRequirement.trim(),
+  ].join("\n");
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const phone = (settings.whatsapp_e164 || "+923492568864").replace(
@@ -66,12 +72,6 @@ export function StitchQuickRequest({
         keepalive: true,
       });
     }
-
-    const message = [
-      "Hello Yaqoob Enterprises, I need help with " + selectedService + ".",
-      "Name: " + userName.trim(),
-      "Requirement: " + userRequirement.trim(),
-    ].join("\n");
 
     window.location.href =
       "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
@@ -99,10 +99,15 @@ export function StitchQuickRequest({
             <BrandIcon name="whatsapp" size={18} badge={false} />
             Send the file directly
           </TrackedLink>
+          <figure className="order__chat" aria-hidden="true">
+            <figcaption>What we’ll receive</figcaption>
+            <p>{message}</p>
+          </figure>
         </div>
 
         <form id="whatsappForm" className="slip" onSubmit={handleSubmit}>
           <h3>Order slip</h3>
+          {userName.trim() && userRequirement.trim() && <span className="slip__stamp" aria-hidden="true">Ready to send</span>}
           <div className="slip__field">
             <label htmlFor="userName">Your name</label>
             <input

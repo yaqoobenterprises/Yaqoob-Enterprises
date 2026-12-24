@@ -120,6 +120,16 @@ function karachiClock(now: Date) {
   };
 }
 
+/** Today's opening periods in Karachi as minutes past midnight, for the clock dial. */
+export function getTodayPeriods(hours: BusinessHour[], now = new Date()) {
+  const today = hours.find((hour) => hour.weekday === karachiClock(now).weekday);
+  if (!today) return [];
+  return getHourPeriods(today).map((period) => {
+    const to = timeToMinutes(period.closes_at);
+    return { from: timeToMinutes(period.opens_at), to: period.closes_next_day ? to + 1440 : to };
+  });
+}
+
 export function getCurrentBusinessStatus(hours: BusinessHour[], now = new Date()) {
   if (hours.length === 0) return "Hours available on WhatsApp";
 
