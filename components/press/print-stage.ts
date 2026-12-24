@@ -113,7 +113,7 @@ export function createPrintStage(
   }
 
   const shell = new MeshStandardMaterial({ color: "#e6ebf5", roughness: 0.42, envMapIntensity: 0.55 });
-  const navy = new MeshStandardMaterial({ color: "#13205c", roughness: 0.5, envMapIntensity: 0.6 });
+  const navy = new MeshStandardMaterial({ color: "#3a4d9b", roughness: 0.5, envMapIntensity: 0.6 });
   const dark = new MeshStandardMaterial({ color: "#060a20", roughness: 0.8, envMapIntensity: 0.2 });
   const paper = new MeshStandardMaterial({ color: "#ffffff", roughness: 0.95, envMapIntensity: 0.5 });
 

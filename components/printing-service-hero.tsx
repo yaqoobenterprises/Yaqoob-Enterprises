@@ -30,7 +30,7 @@ export function PrintingServiceHero({
     <PageHead title={title} ink={ink} figure={figure}>
       <p>{description}</p>
       <div className="page-head__actions">
-        <TrackedLink eventName="whatsapp_click" href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={`btn btn--big ${ink === "key" ? "btn--yellow" : "btn--key"}`}>
+        <TrackedLink eventName="whatsapp_click" href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="btn btn--big btn--key">
           <BrandIcon name="whatsapp" size={19} badge={false} /> {actionLabel}
         </TrackedLink>
         <TrackedLink eventName="call_click" href={`tel:${phone}`} className="btn btn--line btn--big">

@@ -38,7 +38,7 @@ export function StitchVisitShop({ settings, statusText, hours = [], gallery = []
             <p>{statusText || "Check hours on WhatsApp."}</p>
           )}
           <div className="visit__actions">
-            <TrackedLink href={SHOP_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" eventName="directions_click" className="btn btn--yellow btn--big">
+            <TrackedLink href={SHOP_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" eventName="directions_click" className="btn btn--key btn--big">
               <Navigation size={18} aria-hidden="true" /> Get directions
             </TrackedLink>
             <TrackedLink href={`tel:${phone}`} eventName="call_click" className="btn btn--line btn--big">

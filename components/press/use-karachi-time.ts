@@ -24,10 +24,6 @@ export function clockLabel(minutes: number) {
   return `${hours % 12 || 12}:${String(minutes % 60).padStart(2, "0")} ${hours >= 12 ? "pm" : "am"}`;
 }
 
-export function isNightInKarachi(minutes: number) {
-  return minutes < 6 * 60 + 15 || minutes >= 18 * 60;
-}
-
 /** Minutes past midnight in Karachi, or null until the browser has taken over. */
 export function useKarachiMinutes() {
   return useSyncExternalStore<number | null>(subscribe, minutesNow, () => null);

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Download, Moon, Send, Sun, Volume2, VolumeX } from "lucide-react";
 import type { PrintStage } from "./print-stage";
 import type { SheetJob, SheetKind } from "./sheet-art";
-import { clockLabel, isNightInKarachi, useKarachiMinutes } from "./use-karachi-time";
+import { clockLabel, useKarachiMinutes } from "./use-karachi-time";
 
 const JOBS: { kind: SheetKind; label: string; receipt: string; price: string }[] = [
   { kind: "copy", label: "Photocopy", receipt: "A4 photocopy", price: "10" },
@@ -15,7 +15,7 @@ const JOBS: { kind: SheetKind; label: string; receipt: string; price: string }[]
 
 export function PrintHero({ signLine }: { signLine: string }) {
   const minutes = useKarachiMinutes();
-  const [lightChoice, setLightChoice] = useState<boolean | null>(null);
+  const [night, setNight] = useState(false);
   const [name, setName] = useState("");
   const [kind, setKind] = useState<SheetKind>("colour");
   const [state, setState] = useState<"loading" | "ready" | "printing" | "unsupported">("loading");
@@ -27,10 +27,8 @@ export function PrintHero({ signLine }: { signLine: string }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<PrintStage | null>(null);
   const flyRef = useRef<() => void>(() => {});
-  const night = lightChoice ?? (minutes !== null && isNightInKarachi(minutes));
 
   useEffect(() => {
-    if (minutes === null) return;
     const section = rootRef.current?.closest<HTMLElement>("[data-light]");
     if (section) {
       section.dataset.light = night ? "night" : "day";
@@ -38,7 +36,7 @@ export function PrintHero({ signLine }: { signLine: string }) {
       window.setTimeout(() => { section.dataset.fade = ""; }, 60);
     }
     stageRef.current?.setNight(night);
-  }, [night, minutes]);
+  }, [night]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -155,7 +153,7 @@ export function PrintHero({ signLine }: { signLine: string }) {
           className="light-switch"
           aria-pressed={night}
           aria-label="Night lights"
-          onClick={() => setLightChoice(!night)}
+          onClick={() => setNight(!night)}
         >
           {night ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
           <span>{minutes === null ? "Karachi" : clockLabel(minutes)}{minutes !== null && <i> in Karachi</i>}</span>

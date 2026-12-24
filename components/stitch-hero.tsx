@@ -12,9 +12,6 @@ interface StitchHeroProps {
   locationLabel: string;
 }
 
-// Runs before first paint so visitors at night never see a daytime flash.
-const lightScript = `(function(s){try{var h=+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",hour:"2-digit",hourCycle:"h23"}).format(new Date());if(h<6||h>=18)s.parentElement.dataset.light="night"}catch(e){}})(document.currentScript)`;
-
 export function StitchHero({ settings, statusText, locationLabel }: StitchHeroProps) {
   const phone = settings.phone_e164 || "+923492568864";
   const allDay = statusText.includes("24 hours");
@@ -22,8 +19,7 @@ export function StitchHero({ settings, statusText, locationLabel }: StitchHeroPr
   const whatsappLink = `https://wa.me/${(settings.whatsapp_e164 || phone).replace(/\+/g, "")}?text=${encodeURIComponent(`Hello ${settings.business_name}, I want to send a document or inquire about a service. My requirement is: `)}`;
 
   return (
-    <section id="hero-section" className="hero-press" data-light="day" suppressHydrationWarning>
-      <script dangerouslySetInnerHTML={{ __html: lightScript }} />
+    <section id="hero-section" className="hero-press" data-light="day">
       <div className="wrap hero-press__grid">
         <div className="hero-press__copy">
           <h1>{allDay ? "Printing and photocopying, 3 pm or 3 am" : "Printing and photocopying in Karachi"}</h1>

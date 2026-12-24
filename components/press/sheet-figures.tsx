@@ -5,9 +5,9 @@ export type FigureId =
   | "printing" | "photocopying" | "color-printing" | "notes-printing"
   | "bulk-printing" | "photo-printing" | "office-printing" | "nadra-esahulat";
 
-const C = "#12b2e8";
-const M = "#e3127a";
-const Y = "#ffd51e";
+const C = "#3fb9e8";
+const M = "#e9588f";
+const Y = "#ffd54f";
 const K = "#0a1440";
 
 const rules = (x: number, y: number, widths: number[], gap = 11, fill = K, height = 3.4) =>

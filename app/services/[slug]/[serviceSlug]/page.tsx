@@ -190,7 +190,7 @@ export default async function PublicServicePage({
         <PageHead title={seo.heading} ink={category.slug === "biometric" ? "key" : "cyan"} figure={category.slug === "biometric" ? "nadra-esahulat" : service.slug === "passport-size-photos" ? "photo-printing" : category.slug === "printing-photos" ? "color-printing" : undefined}>
           <p>{service.short_description || seo.description}</p>
           <div className="page-head__actions">
-            <TrackedLink className={`btn btn--big ${category.slug === "biometric" ? "btn--yellow" : "btn--key"}`} eventName="whatsapp_click" href={whatsappUrl(site.settings.whatsapp_e164, action.message)} target="_blank" rel="noopener noreferrer">
+            <TrackedLink className="btn btn--big btn--key" eventName="whatsapp_click" href={whatsappUrl(site.settings.whatsapp_e164, action.message)} target="_blank" rel="noopener noreferrer">
               Ask on WhatsApp
             </TrackedLink>
             <Link className="btn btn--line btn--big" href={`/services/${category.slug}`}>More in {category.title}</Link>

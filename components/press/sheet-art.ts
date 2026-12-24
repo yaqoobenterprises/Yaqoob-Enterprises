@@ -1,7 +1,7 @@
 export const INK = {
-  cyan: "#12b2e8",
-  magenta: "#e3127a",
-  yellow: "#ffd51e",
+  cyan: "#3fb9e8",
+  magenta: "#e9588f",
+  yellow: "#ffd54f",
   key: "#0a1440",
   paper: "#ffffff",
   teal: "#0b8f86",
@@ -22,17 +22,16 @@ function siteFont() {
   return press ? getComputedStyle(press).fontFamily : "sans-serif";
 }
 
-function type(ctx: Ctx, size: number, weight = 500, wide = false) {
+function type(ctx: Ctx, size: number, weight = 500) {
   ctx.font = `${weight} ${size}px ${siteFont()}`;
-  if ("fontStretch" in ctx) ctx.fontStretch = wide ? "expanded" : "normal";
 }
 
 function fitted(ctx: Ctx, text: string, x: number, y: number, max: number, size: number, weight = 800) {
   let current = size;
-  type(ctx, current, weight, true);
+  type(ctx, current, weight);
   while (ctx.measureText(text).width > max && current > 26) {
     current -= 3;
-    type(ctx, current, weight, true);
+    type(ctx, current, weight);
   }
   ctx.fillText(text, x, y);
 }
@@ -148,7 +147,7 @@ function notesSheet(ctx: Ctx, job: SheetJob) {
 function copySheet(ctx: Ctx, job: SheetJob) {
   const name = job.name || "A. Student";
   ctx.fillStyle = "#17191f";
-  type(ctx, 46, 800, true);
+  type(ctx, 46, 800);
   ctx.fillText("Leave application", 72, 142);
   type(ctx, 30, 500);
   const body = [
@@ -243,15 +242,15 @@ export function paintSign(canvas: HTMLCanvasElement, line: string) {
   ctx.fillRect(0, 0, 1024, 480);
   ctx.fillStyle = INK.key;
   ctx.textAlign = "center";
-  type(ctx, 196, 850, true);
+  type(ctx, 196, 850);
   ctx.fillText("PRINT", 512, 186, 900);
-  type(ctx, 150, 850, true);
+  type(ctx, 150, 850);
   ctx.fillText("& COPY", 512, 334, 900);
   ctx.fillStyle = INK.magenta;
   ctx.fillRect(0, 378, 1024, 102);
   ctx.fillStyle = "#fff";
   ctx.textAlign = "center";
-  type(ctx, 58, 800, true);
+  type(ctx, 58, 800);
   ctx.fillText(line, 512, 450);
 }
 

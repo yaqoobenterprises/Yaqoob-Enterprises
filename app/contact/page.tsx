@@ -101,7 +101,7 @@ export default async function ContactPage() {
           <p>{exactAddress}</p>
           <CopyableAddress address={exactAddress} />
           <div className="page-head__actions">
-            <TrackedLink eventName="directions_click" href={directionsUrl} rel="noopener noreferrer" target="_blank" className="btn btn--yellow btn--big">
+            <TrackedLink eventName="directions_click" href={directionsUrl} rel="noopener noreferrer" target="_blank" className="btn btn--key btn--big">
               <Navigation size={18} aria-hidden="true" /> Get directions
             </TrackedLink>
             <TrackedLink eventName="call_click" href={callUrl} className="btn btn--line btn--big">

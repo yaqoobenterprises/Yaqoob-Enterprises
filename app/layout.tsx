@@ -14,13 +14,12 @@ import "./press.css";
 import { PageTracker } from "@/components/page-tracker";
 import { SITE_URL } from "@/lib/env";
 
-// Public pages. Variable weight (400-850) and width (100-125).
+// Public pages: Inter, served from our own domain.
 const pressFont = localFont({
-  src: "./fonts/archivo-latin.woff2",
-  weight: "400 850",
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
   display: "swap",
   variable: "--font-press",
-  declarations: [{ prop: "font-stretch", value: "100% 125%" }],
 });
 
 // Admin only, so these are not preloaded on public pages.
