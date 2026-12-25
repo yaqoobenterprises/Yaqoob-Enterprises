@@ -1,125 +1,50 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  Printer,
-  Copy,
-  Palette,
-  BookOpen,
-  Layers,
-  Camera,
-  Briefcase,
-  Fingerprint,
-} from "lucide-react";
 import type { ServiceCategory } from "@/lib/types";
-import styles from "./customer-site.module.css";
+import { SheetFigure, type FigureId } from "./press/sheet-figures";
 
-const PRIMARY_SERVICES = [
-  {
-    id: "printing",
-    title: "Printing",
-    note: "Documents & everyday jobs",
-    icon: Printer,
-  },
-  {
-    id: "photocopying",
-    title: "Photocopying",
-    note: "Single pages or full sets",
-    icon: Copy,
-  },
-  {
-    id: "color-printing",
-    title: "Colour printing",
-    note: "Reports, diagrams & more",
-    icon: Palette,
-  },
-  {
-    id: "notes-printing",
-    title: "Notes & assignments",
-    note: "School, college & university",
-    icon: BookOpen,
-  },
-  {
-    id: "bulk-printing",
-    title: "Bulk printing",
-    note: "Class packs & larger orders",
-    icon: Layers,
-  },
-  {
-    id: "photo-printing",
-    title: "Passport photos",
-    note: "Photo sheets & prints",
-    icon: Camera,
-  },
-  {
-    id: "office-printing",
-    title: "Office printing",
-    note: "Forms, reports & handouts",
-    icon: Briefcase,
-  },
-  {
-    id: "nadra-esahulat",
-    title: "NADRA e-Sahulat",
-    note: "Biometric services",
-    icon: Fingerprint,
-  },
+const PRIMARY_SERVICES: { id: FigureId; title: string; note: string }[] = [
+  { id: "printing", title: "Printing", note: "Documents and everyday jobs" },
+  { id: "photocopying", title: "Photocopying", note: "Single pages or full sets" },
+  { id: "color-printing", title: "Colour printing", note: "Reports, diagrams, A4 and A3" },
+  { id: "notes-printing", title: "Notes and assignments", note: "School, college, university" },
+  { id: "bulk-printing", title: "Bulk printing", note: "Class packs and large orders" },
+  { id: "photo-printing", title: "Passport photos", note: "Sets of 8 and photo prints" },
+  { id: "office-printing", title: "Office printing", note: "Forms, reports, handouts" },
+  { id: "nadra-esahulat", title: "NADRA e-Sahulat", note: "Biometric verification" },
 ];
 
-export function StitchServices({
-  categories,
-}: {
-  categories: ServiceCategory[];
-}) {
+export function StitchServices({ categories }: { categories: ServiceCategory[] }) {
   const moreCategories = categories.filter(
-    (category) =>
-      category.slug !== "printing-photos" && category.slug !== "biometric",
+    (category) => category.slug !== "printing-photos" && category.slug !== "biometric",
   );
   return (
-    <section
-      id="services"
-      className={`public-section ${styles.services}`}
-      aria-labelledby="home-services-title"
-    >
-      <div className="public-container">
-        <div className="public-section__heading">
-          <h2 id="home-services-title">What do you need?</h2>
-          <Link href="/services" className="text-link">
-            All services <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+    <section id="services" className="band band--desk" aria-labelledby="home-services-title">
+      <div className="wrap">
+        <div className="band__head">
+          <h2 id="home-services-title">What’s going on paper today?</h2>
+          <Link href="/services" className="link">See all services</Link>
         </div>
-        <ul className={styles.serviceGrid}>
-          {PRIMARY_SERVICES.map(({ id, title, note, icon: Icon }) => (
-            <li key={id} id={`service-card-${id}`}>
-              <Link href={`/${id}`} className={styles.serviceCard}>
-                <span className={styles.serviceIcon}>
-                  <Icon size={22} aria-hidden="true" />
-                </span>
-                <h3 className={styles.cardTitle}>{title}</h3>
-                <p className={styles.cardNote}>{note}</p>
-                <ArrowRight
-                  className={styles.cardArrow}
-                  size={16}
-                  aria-hidden="true"
-                />
+        <ul className="flatlay">
+          {PRIMARY_SERVICES.map(({ id, title, note }) => (
+            <li key={id} id={`service-card-${id}`} data-figure={id}>
+              <Link href={`/${id}`}>
+                <span className="flatlay__sheet"><SheetFigure id={id} /></span>
+                <h3>{title}</h3>
+                <p>{note}</p>
               </Link>
             </li>
           ))}
-        </ul>
-        {moreCategories.length > 0 && (
-          <details className={styles.more}>
-            <summary>More services</summary>
-            <nav aria-label="More service categories">
-              <ul>
+          {moreCategories.length > 0 && (
+            <li className="flatlay__more">
+              <h3>Also at the counter</h3>
+              <nav aria-label="More service categories">
                 {moreCategories.map((category) => (
-                  <li key={category.id}>
-                    <Link href={`/services/${category.slug}`}>
-                      {category.title}
-                    </Link>
-                  </li>
+                  <Link key={category.id} href={`/services/${category.slug}`}>{category.title}</Link>
                 ))}
-              </ul>
-            </nav>
-          </details>
-        )}
+              </nav>
+            </li>
+          )}
+        </ul>
       </div>
     </section>
   );

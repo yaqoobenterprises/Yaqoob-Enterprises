@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
 import { StitchFloatingActions } from "@/components/stitch-floating-actions";
 import { StitchFooter } from "@/components/stitch-footer";
 import { StitchHeader } from "@/components/stitch-header";
@@ -10,10 +9,10 @@ import { rateGroups } from "@/lib/rate-list";
 import { serializeJsonLd } from "@/lib/structured-data";
 
 const rateNavigation = [
-  { id: "black-and-white", label: "B/W" },
+  { id: "black-and-white", label: "Black and white" },
   { id: "colour-printing", label: "Colour" },
   { id: "photos", label: "Photos" },
-  { id: "lamination-and-binding", label: "Binding" },
+  { id: "lamination-and-binding", label: "Lamination and binding" },
   { id: "other-services", label: "Other" },
 ];
 
@@ -52,69 +51,54 @@ export default async function RatesPage() {
   );
 
   return (
-    <div className="public-site min-h-screen bg-white text-slate-900">
+    <div className="press">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }} />
       <StitchHeader settings={settings} statusText={statusText} />
       <main id="main-content">
-        <section className="border-b border-slate-200 bg-slate-50">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="mb-3 text-xs font-bold uppercase tracking-widest text-[#0E7490]">2026 · Akhtar Colony, Karachi</p>
-            <div className="flex items-end justify-between gap-4">
-              <h1 className="font-black text-slate-900">Printing &amp; photocopy rates</h1>
-              <span className="mb-1 shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-600">
-                PKR
-              </span>
-            </div>
-            <p className="mt-3 text-sm text-slate-600">Colour prints, photos, lamination and binding.</p>
-            <nav aria-label="Browse rate categories" className="mt-5 flex flex-wrap gap-2">
-              {rateNavigation.map(({ id, label }) => (
-                <a key={id} href={"#" + id} className="inline-flex min-h-11 items-center justify-center rounded-full border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:text-slate-900">
-                  {label}
-                </a>
-              ))}
-            </nav>
-          </div>
-        </section>
-
-        <section className="bg-white">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2 lg:gap-6">
-              {rateGroups.map((group) => (
-                <section key={group.id} id={group.id} aria-labelledby={group.id + "-title"} className="min-w-0 scroll-mt-28 overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                  <h2 id={group.id + "-title"} className="border-b border-slate-200 bg-slate-50 px-4 py-4 text-base font-bold text-[#203c60] sm:px-5">
-                    {group.title}
-                  </h2>
-                  <dl className="px-4 sm:px-5">
-                    {group.items.map((item) => (
-                      <div key={item.label} className="flex min-h-14 items-center justify-between gap-4 border-b border-slate-100 py-3 last:border-b-0">
-                        <dt className="min-w-0 text-sm leading-snug text-slate-700">{item.label}</dt>
-                        <dd className="shrink-0 whitespace-nowrap text-sm font-bold tabular-nums text-[#203c60] sm:text-base">
-                          Rs. {item.price}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </section>
-              ))}
-            </div>
-
-            <div className="mt-7 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-              <div className="max-w-xl text-sm leading-relaxed text-slate-600">
-                <p>* Ranges depend on colour coverage and print quality. Photo paper is available in glossy and matte.</p>
-                <p className="mt-2 font-medium text-slate-700">Bulk discounts available. Confirm final rates before work starts.</p>
-              </div>
-              <TrackedLink
-                eventName="whatsapp_click"
-                href={quoteLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white hover:bg-slate-800"
-              >
-                Ask for a quote <ArrowRight size={16} aria-hidden="true" />
-              </TrackedLink>
+        <section className="band band--yellow page-head page-head--rates">
+          <div className="wrap">
+            <div className="page-head__copy">
+              <h1>Printing &amp; photocopy rates</h1>
+              <p>Our published 2026 prices, in Pakistani rupees.</p>
+              <nav aria-label="Browse rate categories">
+                {rateNavigation.map(({ id, label }) => (
+                  <a key={id} href={"#" + id}>{label}</a>
+                ))}
+              </nav>
             </div>
           </div>
         </section>
+
+        <div className="band rate-sheet">
+          <div className="wrap">
+            {rateGroups.map((group) => (
+              <section key={group.id} id={group.id} aria-labelledby={group.id + "-title"}>
+                <h2 id={group.id + "-title"}>{group.title}</h2>
+                <dl>
+                  {group.items.map((item) => (
+                    <div key={item.label}>
+                      <dt>{item.label.replaceAll(" · ", ", ")}</dt>
+                      <dd>Rs. {item.price}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
+            <p className="fine-print">* Ranges depend on colour coverage and print quality. Photo paper is available in glossy and matte.</p>
+          </div>
+        </div>
+
+        <div className="band band--desk ask">
+          <div className="wrap">
+            <div>
+              <h2>Printing a lot?</h2>
+              <p>Bulk discounts are available. Confirm final rates before work starts.</p>
+            </div>
+            <TrackedLink eventName="whatsapp_click" href={quoteLink} target="_blank" rel="noopener noreferrer" className="btn btn--key btn--big">
+              Ask for a quote
+            </TrackedLink>
+          </div>
+        </div>
       </main>
       <StitchFooter settings={settings} statusText={statusText} />
       <StitchFloatingActions settings={settings} />

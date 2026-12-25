@@ -52,21 +52,19 @@ export default async function ServicesPage() {
   };
 
   return (
-    <div className="public-site min-h-screen bg-white text-slate-900 selection:bg-[#0E7490] selection:text-white flex flex-col">
+    <div className="press">
       {!isFallback && <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />}
       <StitchHeader settings={settings} statusText={statusText} />
       {isFallback && <PublicDataNotice />}
-      <div className="flex-1">
-        <ServicesCatalogView
-          categories={categories}
-          services={services}
-          settings={settings}
-          statusText={statusText}
-        />
-      </div>
+      <ServicesCatalogView
+        categories={categories}
+        services={services}
+        settings={settings}
+        statusText={statusText}
+      />
       <StitchFooter settings={settings} statusText={statusText} />
       <StitchFloatingActions settings={settings} />
     </div>

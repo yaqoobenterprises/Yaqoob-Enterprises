@@ -1,8 +1,8 @@
 import { PrintingOrderDetails } from "@/components/printing-order-details";
-import styles from "@/components/printing-landing.module.css";
 import { PrintingServiceHero } from "@/components/printing-service-hero";
 import type { Metadata } from "next";
-import { CheckCircle2, ChevronDown } from "lucide-react";
+import { FaqList } from "@/components/press/faq-list";
+import { JobList, type JobItem } from "@/components/press/job-list";
 import { StitchHeader } from "@/components/stitch-header";
 import { StitchFooter } from "@/components/stitch-footer";
 import { StitchFloatingActions } from "@/components/stitch-floating-actions";
@@ -54,6 +54,15 @@ const PHOTOCOPY_FAQS = [
     q: "Can I bring original documents, books, or identity cards for instant copying?",
     a: "Yes. Bring your document, ID, certificate, or book page to the counter.",
   },
+];
+
+const JOBS: JobItem[] = [
+  { title: "Black and white" },
+  { title: "Colour copies" },
+  { title: "Document copies" },
+  { title: "Notes and handouts" },
+  { title: "Bulk copies" },
+  { title: "Office copies" },
 ];
 
 export default async function PhotocopyingPage() {
@@ -115,7 +124,7 @@ export default async function PhotocopyingPage() {
   };
 
   return (
-    <div className="public-site public-site--service-landing min-h-screen bg-white text-slate-900 pb-20 md:pb-0">
+    <div className="press">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbsSchema) }}
@@ -132,101 +141,17 @@ export default async function PhotocopyingPage() {
       <StitchHeader settings={settings} statusText={statusText} />
 
       <main id="main-content">
-        {/* Page Hero */}
         <PrintingServiceHero
           settings={settings}
           title="Photocopying in Akhtar Colony"
           description="Bring your documents, notes or forms. Choose B&W or colour copies, with single- and double-sided options."
           whatsappUrl={whatsappUrl}
-          artworkLabel="Photocopying"
+          figure="photocopying"
+          ink="yellow"
         />
-
-        {/* Photocopying Types */}
-        <section className="py-12 sm:py-16 bg-white border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-10">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
-                Copies for everyday needs
-              </h2>
-            </div>
-
-            <div className={styles.tiles}>
-              <div className={styles.tile}>
-                <h3 className="font-bold text-base text-slate-900 mb-1.5 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0E7490]" />
-                  <span>Black &amp; white</span>
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <h3 className="font-bold text-base text-slate-900 mb-1.5 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0E7490]" />
-                  <span>Colour copies</span>
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <h3 className="font-bold text-base text-slate-900 mb-1.5 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0E7490]" />
-                  <span>Document copies</span>
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <h3 className="font-bold text-base text-slate-900 mb-1.5 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0E7490]" />
-                  <span>Notes &amp; handouts</span>
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <h3 className="font-bold text-base text-slate-900 mb-1.5 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0E7490]" />
-                  <span>Bulk copies</span>
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <h3 className="font-bold text-base text-slate-900 mb-1.5 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0E7490]" />
-                  <span>Office copies</span>
-                </h3>
-              </div>
-            </div>
-          </div>
-        </section>
-
+        <JobList title="Copies for everyday needs" items={JOBS} />
         <PrintingOrderDetails />
-
-        {/* FAQs */}
-        <section className="py-12 bg-white border-b border-slate-200">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-                Photocopying Questions &amp; Answers
-              </h2>
-            </div>
-
-            <div className="space-y-3">
-              {PHOTOCOPY_FAQS.map((faq, idx) => (
-                <details
-                  key={idx}
-                  className="group bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm"
-                >
-                  <summary className="flex items-center justify-between cursor-pointer list-none font-bold text-slate-900 text-sm sm:text-base">
-                    <span>{faq.q}</span>
-                    <span className="ml-4 shrink-0 w-7 h-7 rounded-full bg-white flex items-center justify-center text-slate-600 group-open:bg-slate-900 group-open:text-white transition">
-                      <ChevronDown className="w-4 h-4 transition-transform duration-200 group-open:rotate-180" />
-                    </span>
-                  </summary>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed border-t border-slate-200 pt-3">
-                    {faq.a}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        <FaqList title="Questions about photocopying" items={PHOTOCOPY_FAQS} />
       </main>
 
       <StitchFooter settings={settings} statusText={statusText} />

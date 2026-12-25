@@ -1,32 +1,37 @@
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./brand.css";
 import "./design-system.css";
 import "./admin-shell.css";
 import "./global-polish.css";
 import "./responsive.css";
-import "./hero-ticker.css";
-import "./service-discovery.css";
-import "./service-page-polish.css";
-import "./seo-service-pages.css";
-import "./quick-request-polish.css";
-import "./guided-request-polish.css";
 import "./skeleton.css";
 import "./stitch.css";
-import "./public-site.css";
-import "./minimal-redesign.css";
 import "./typography.css";
+import "./press.css";
 import { PageTracker } from "@/components/page-tracker";
 import { SITE_URL } from "@/lib/env";
 
+// Public pages: Inter, served from our own domain.
+const pressFont = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-press",
+});
+
+// Admin only, so these are not preloaded on public pages.
 const bodyFont = Inter({
+  preload: false,
   subsets: ["latin"],
   display: "swap",
   variable: "--font-body",
 });
 
 const headingFont = Manrope({
+  preload: false,
   subsets: ["latin"],
   display: "swap",
   variable: "--font-heading",
@@ -95,7 +100,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body id="page-top" className={`${bodyFont.variable} ${headingFont.variable}`}>
+      <body id="page-top" className={`${pressFont.variable} ${bodyFont.variable} ${headingFont.variable}`}>
         <PageTracker />
         {children}
       </body>

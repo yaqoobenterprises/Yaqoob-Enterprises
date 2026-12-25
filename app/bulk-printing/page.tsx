@@ -1,16 +1,8 @@
 import { PrintingOrderDetails } from "@/components/printing-order-details";
-import styles from "@/components/printing-landing.module.css";
 import { PrintingServiceHero } from "@/components/printing-service-hero";
 import type { Metadata } from "next";
-import {
-  Layers,
-  CheckCircle2,
-  Building2,
-  GraduationCap,
-  Users,
-  Briefcase,
-  ChevronDown,
-} from "lucide-react";
+import { FaqList } from "@/components/press/faq-list";
+import { JobList, type JobItem } from "@/components/press/job-list";
 import { StitchHeader } from "@/components/stitch-header";
 import { StitchFooter } from "@/components/stitch-footer";
 import { StitchFloatingActions } from "@/components/stitch-floating-actions";
@@ -58,6 +50,15 @@ const BULK_FAQS = [
     q: "How can I collect a bulk order?",
     a: "Message us to confirm the pickup time. You can also ask whether delivery is available for your location.",
   },
+];
+
+const JOBS: JobItem[] = [
+  { title: "Office documents" },
+  { title: "School and coaching packs" },
+  { title: "College and university" },
+  { title: "Organisation handouts" },
+  { title: "Large student projects" },
+  { title: "Complete document sets" },
 ];
 
 export default async function BulkPrintingPage() {
@@ -124,7 +125,7 @@ export default async function BulkPrintingPage() {
   };
 
   return (
-    <div className="public-site public-site--service-landing min-h-screen bg-white text-slate-900 pb-20 md:pb-0">
+    <div className="press">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbsSchema) }}
@@ -141,103 +142,18 @@ export default async function BulkPrintingPage() {
       <StitchHeader settings={settings} statusText={statusText} />
 
       <main id="main-content">
-        {/* Page Hero */}
         <PrintingServiceHero
           settings={settings}
           title="Bulk printing & photocopying"
           description="Class packs, office documents and complete sets. Share your file, quantity and deadline for a quote."
           whatsappUrl={whatsappUrl}
-          variant="bulk"
-          artworkLabel="Bulk orders"
           actionLabel="Get a bulk quote"
+          figure="bulk-printing"
+          ink="cyan"
         />
-
-        {/* Target Audience */}
-        <section className="py-12 sm:py-16 bg-white border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-10">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
-                Print more, keep it organised
-              </h2>
-            </div>
-
-            <div className={styles.tiles}>
-              <div className={styles.tile}>
-                <Building2 className="w-8 h-8 text-[#0E7490] mb-3" />
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Office documents
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <GraduationCap className="w-8 h-8 text-[#0E7490] mb-3" />
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  School &amp; coaching packs
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <Users className="w-8 h-8 text-[#0E7490] mb-3" />
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  College &amp; university
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <Briefcase className="w-8 h-8 text-[#0E7490] mb-3" />
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Organisation handouts
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <CheckCircle2 className="w-8 h-8 text-[#0E7490] mb-3" />
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Large student projects
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <Layers className="w-8 h-8 text-[#0E7490] mb-3" />
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Complete document sets
-                </h3>
-              </div>
-            </div>
-          </div>
-        </section>
-
+        <JobList title="Print more, keep it organised" items={JOBS} />
         <PrintingOrderDetails currentPath="/bulk-printing" />
-
-        {/* FAQs */}
-        <section className="py-12 bg-slate-50 border-b border-slate-200">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-                Bulk order questions
-              </h2>
-            </div>
-
-            <div className="space-y-3">
-              {BULK_FAQS.map((faq, idx) => (
-                <details
-                  key={idx}
-                  className="group bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm"
-                >
-                  <summary className="flex items-center justify-between cursor-pointer list-none font-bold text-slate-900 text-sm sm:text-base">
-                    <span>{faq.q}</span>
-                    <span className="ml-4 shrink-0 w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 group-open:bg-slate-900 group-open:text-white transition">
-                      <ChevronDown className="w-4 h-4 transition-transform duration-200 group-open:rotate-180" />
-                    </span>
-                  </summary>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-3">
-                    {faq.a}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        <FaqList title="Questions about bulk orders" items={BULK_FAQS} />
       </main>
 
       <StitchFooter settings={settings} statusText={statusText} />

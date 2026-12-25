@@ -1,16 +1,8 @@
 import { PrintingOrderDetails } from "@/components/printing-order-details";
-import styles from "@/components/printing-landing.module.css";
 import { PrintingServiceHero } from "@/components/printing-service-hero";
 import type { Metadata } from "next";
-import {
-  Briefcase,
-  CheckCircle2,
-  FileSpreadsheet,
-  Building2,
-  FileCheck,
-  ShieldCheck,
-  ChevronDown,
-} from "lucide-react";
+import { FaqList } from "@/components/press/faq-list";
+import { JobList, type JobItem } from "@/components/press/job-list";
 import { StitchHeader } from "@/components/stitch-header";
 import { StitchFooter } from "@/components/stitch-footer";
 import { StitchFloatingActions } from "@/components/stitch-floating-actions";
@@ -58,6 +50,15 @@ const OFFICE_FAQS = [
     q: "Do you supply both standard A4 and Legal size paper for office documents?",
     a: "Yes. A4 and Legal paper in 75 GSM and 80 GSM is available.",
   },
+];
+
+const JOBS: JobItem[] = [
+  { title: "Contracts and agreements" },
+  { title: "Proposals and presentations" },
+  { title: "Employee and HR forms" },
+  { title: "Invoices and receipts" },
+  { title: "Bulk office copies" },
+  { title: "Meeting handouts" },
 ];
 
 export default async function OfficePrintingPage() {
@@ -124,7 +125,7 @@ export default async function OfficePrintingPage() {
   };
 
   return (
-    <div className="public-site public-site--service-landing min-h-screen bg-white text-slate-900 pb-20 md:pb-0">
+    <div className="press">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbsSchema) }}
@@ -141,101 +142,17 @@ export default async function OfficePrintingPage() {
       <StitchHeader settings={settings} statusText={statusText} />
 
       <main id="main-content">
-        {/* Page Hero */}
         <PrintingServiceHero
           settings={settings}
           title="Office printing in Karachi"
           description="Forms, reports and meeting handouts. Send your files; confirm paper, copies and ready time on WhatsApp."
           whatsappUrl={whatsappUrl}
-          artworkLabel="Office prints"
+          figure="office-printing"
+          ink="key"
         />
-
-        {/* What We Print for Offices */}
-        <section className="py-12 sm:py-16 bg-white border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-10">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
-                For your working day
-              </h2>
-            </div>
-
-            <div className={styles.tiles}>
-              <div className={styles.tile}>
-                <FileCheck className="w-8 h-8 text-[#0E7490] mb-3" />
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Contracts &amp; agreements
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <FileSpreadsheet className="w-8 h-8 text-[#0E7490] mb-3" />
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Proposals &amp; presentations
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <Building2 className="w-8 h-8 text-[#0E7490] mb-3" />
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Employee &amp; HR forms
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <ShieldCheck className="w-8 h-8 text-[#0E7490] mb-3" />
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Invoices &amp; receipts
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <CheckCircle2 className="w-8 h-8 text-[#0E7490] mb-3" />
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Bulk office copies
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <Briefcase className="w-8 h-8 text-[#0E7490] mb-3" />
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Meeting handouts
-                </h3>
-              </div>
-            </div>
-          </div>
-        </section>
-
+        <JobList title="For your working day" items={JOBS} />
         <PrintingOrderDetails />
-
-        {/* FAQs */}
-        <section className="py-12 bg-slate-50 border-b border-slate-200">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-                Office printing questions
-              </h2>
-            </div>
-
-            <div className="space-y-3">
-              {OFFICE_FAQS.map((faq, idx) => (
-                <details
-                  key={idx}
-                  className="group bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm"
-                >
-                  <summary className="flex items-center justify-between cursor-pointer list-none font-bold text-slate-900 text-sm sm:text-base">
-                    <span>{faq.q}</span>
-                    <span className="ml-4 shrink-0 w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 group-open:bg-slate-900 group-open:text-white transition">
-                      <ChevronDown className="w-4 h-4 transition-transform duration-200 group-open:rotate-180" />
-                    </span>
-                  </summary>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-3">
-                    {faq.a}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        <FaqList title="Questions about office printing" items={OFFICE_FAQS} />
       </main>
 
       <StitchFooter settings={settings} statusText={statusText} />

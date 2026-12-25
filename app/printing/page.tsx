@@ -1,9 +1,8 @@
 import { PrintingServiceHero } from "@/components/printing-service-hero";
-import styles from "@/components/printing-landing.module.css";
 import { PrintingOrderDetails } from "@/components/printing-order-details";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { CheckCircle2, ArrowRight, ChevronDown } from "lucide-react";
+import { FaqList } from "@/components/press/faq-list";
+import { JobList, type JobItem } from "@/components/press/job-list";
 import { StitchHeader } from "@/components/stitch-header";
 import { StitchFooter } from "@/components/stitch-footer";
 import { StitchFloatingActions } from "@/components/stitch-floating-actions";
@@ -47,6 +46,15 @@ const PRINTING_FAQS = [
     q: "Can I collect late or request delivery?",
     a: "The shop is open 24 hours. Confirm your ready time or local delivery location and charges on WhatsApp.",
   },
+];
+
+const JOBS: JobItem[] = [
+  { title: "Black and white", note: "Forms, letters and everyday paperwork." },
+  { title: "Colour printing", note: "Diagrams, certificates and presentations.", href: "/color-printing", linkLabel: "Colour printing details" },
+  { title: "Notes and assignments", note: "Handouts, past papers and study notes.", href: "/notes-printing", linkLabel: "Student notes guide" },
+  { title: "Projects and reports", note: "Colour covers, neat stapling and binding." },
+  { title: "Office printing", note: "Meeting handouts and collated sets.", href: "/office-printing", linkLabel: "Office printing details" },
+  { title: "Bulk orders", note: "Class packs and larger document runs.", href: "/bulk-printing", linkLabel: "Bulk printing details" },
 ];
 
 export default async function PrintingPage() {
@@ -108,7 +116,7 @@ export default async function PrintingPage() {
   };
 
   return (
-    <div className="public-site public-site--service-landing min-h-screen bg-white text-slate-900 pb-20 md:pb-0">
+    <div className="press">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbsSchema) }}
@@ -125,146 +133,17 @@ export default async function PrintingPage() {
       <StitchHeader settings={settings} statusText={statusText} />
 
       <main id="main-content">
-        {/* Page Hero */}
         <PrintingServiceHero
           settings={settings}
           title="Printing in Akhtar Colony, Karachi"
           description="B&W and colour printing in Akhtar Colony. Open 24 hours. Send your file on WhatsApp."
           whatsappUrl={whatsappUrl}
+          figure="printing"
+          ink="cyan"
         />
-
-        {/* Types of Printing Covered */}
-        <section className="py-12 sm:py-16 bg-white border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-10">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
-                Print for study, work & everyday life
-              </h2>
-            </div>
-
-            <div className={styles.tiles}>
-              <div className={styles.tile}>
-                <h3 className="font-bold text-base text-slate-900 mb-1.5 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0E7490]" />
-                  <span>Black &amp; white</span>
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Forms, letters and everyday paperwork.
-                </p>
-              </div>
-
-              <div className={styles.tile}>
-                <h3 className="font-bold text-base text-slate-900 mb-1.5 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0E7490]" />
-                  <span>Color Printing</span>
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Diagrams, certificates and presentations.
-                </p>
-                <Link
-                  href="/color-printing"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0E7490] mt-2 hover:underline"
-                >
-                  <span>Color printing details</span>
-                  <ArrowRight className="w-3 h-3" />
-                </Link>
-              </div>
-
-              <div className={styles.tile}>
-                <h3 className="font-bold text-base text-slate-900 mb-1.5 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0E7490]" />
-                  <span>Notes &amp; assignments</span>
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Handouts, past papers and study notes.
-                </p>
-                <Link
-                  href="/notes-printing"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0E7490] mt-2 hover:underline"
-                >
-                  <span>Student notes guide</span>
-                  <ArrowRight className="w-3 h-3" />
-                </Link>
-              </div>
-
-              <div className={styles.tile}>
-                <h3 className="font-bold text-base text-slate-900 mb-1.5 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0E7490]" />
-                  <span>Projects &amp; reports</span>
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Colour covers, neat stapling and binding.
-                </p>
-              </div>
-
-              <div className={styles.tile}>
-                <h3 className="font-bold text-base text-slate-900 mb-1.5 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0E7490]" />
-                  <span>Office printing</span>
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Meeting handouts and collated sets.
-                </p>
-                <Link
-                  href="/office-printing"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0E7490] mt-2 hover:underline"
-                >
-                  <span>Office printing details</span>
-                  <ArrowRight className="w-3 h-3" />
-                </Link>
-              </div>
-
-              <div className={styles.tile}>
-                <h3 className="font-bold text-base text-slate-900 mb-1.5 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#0E7490]" />
-                  <span>Bulk orders</span>
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Class packs and larger document runs.
-                </p>
-                <Link
-                  href="/bulk-printing"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#0E7490] mt-2 hover:underline"
-                >
-                  <span>Bulk printing details</span>
-                  <ArrowRight className="w-3 h-3" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
+        <JobList title="Print for study, work and everyday life" items={JOBS} />
         <PrintingOrderDetails />
-
-        {/* FAQs */}
-        <section className="py-12 bg-slate-50 border-b border-slate-200">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-                Frequently Asked Questions About Printing
-              </h2>
-            </div>
-
-            <div className="space-y-3">
-              {PRINTING_FAQS.map((faq, idx) => (
-                <details
-                  key={idx}
-                  className="group bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm"
-                >
-                  <summary className="flex items-center justify-between cursor-pointer list-none font-bold text-slate-900 text-sm sm:text-base">
-                    <span>{faq.q}</span>
-                    <span className="ml-4 shrink-0 w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 group-open:bg-slate-900 group-open:text-white transition">
-                      <ChevronDown className="w-4 h-4 transition-transform duration-200 group-open:rotate-180" />
-                    </span>
-                  </summary>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-3">
-                    {faq.a}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        <FaqList title="Questions about printing" items={PRINTING_FAQS} />
       </main>
 
       <StitchFooter settings={settings} statusText={statusText} />

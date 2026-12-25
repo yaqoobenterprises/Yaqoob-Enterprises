@@ -1,12 +1,7 @@
 import { getOpeningHoursSpecification } from "@/lib/business-hours";
 import type { Metadata } from "next";
-import {
-  Phone,
-  Navigation,
-  CheckCircle2,
-  MapPin,
-  ExternalLink,
-} from "lucide-react";
+import { Phone } from "lucide-react";
+import { PageHead } from "@/components/press/page-head";
 import { StitchHeader } from "@/components/stitch-header";
 import { StitchFooter } from "@/components/stitch-footer";
 import { StitchFloatingActions } from "@/components/stitch-floating-actions";
@@ -88,7 +83,7 @@ export default async function AboutPage() {
   };
 
   return (
-    <div className="public-site min-h-screen bg-white text-slate-900 pb-20 md:pb-0">
+    <div className="press">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbsSchema) }}
@@ -101,127 +96,32 @@ export default async function AboutPage() {
       <StitchHeader settings={settings} statusText={statusText} />
 
       <main id="main-content">
-        {/* Page Hero */}
-        <section className="bg-slate-50 border-b border-slate-200 py-10 sm:py-16">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl">
-<h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                About {settings.business_name}
-              </h1>
+        <PageHead title={`About ${settings.business_name}`} ink="cyan" figure="photocopying">
+          <p>A printing and photocopy shop in Akhtar Colony, Karachi, and an authorized NADRA e-Sahulat counter.</p>
+          <div className="page-head__actions">
+            <TrackedLink eventName="whatsapp_click" href={whatsappUrl} rel="noopener noreferrer" target="_blank" className="btn btn--key btn--big">
+              <BrandIcon name="whatsapp" size={18} badge={false} /> Chat on WhatsApp
+            </TrackedLink>
+            <TrackedLink eventName="call_click" href={callUrl} className="btn btn--line btn--big">
+              <Phone size={18} aria-hidden="true" /> {settings.phone_display || phone}
+            </TrackedLink>
+          </div>
+        </PageHead>
 
-              {/* CTAs */}
-              <div className="mobile-hero-actions flex flex-wrap items-center gap-3 pt-6">
-                <TrackedLink
-                  eventName="call_click"
-                  href={callUrl} className="inline-flex items-center gap-2 px-6 py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-xl shadow-sm transition active:scale-95">
-                  <Phone className="w-4 h-4 text-emerald-400" />
-                  <span>{settings.phone_display || phone}</span>
-                </TrackedLink>
-
-                <TrackedLink
-                  eventName="whatsapp_click"
-                  href={whatsappUrl}
-                  rel="noopener noreferrer"
-                  target="_blank" className="inline-flex items-center gap-2 px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-sm transition active:scale-95">
-                  <BrandIcon name="whatsapp" size={16} badge={false} />
-                  <span>CHAT ON WHATSAPP</span>
-                </TrackedLink>
-
-                <TrackedLink
-                  eventName="directions_click"
-                  href={directionsUrl}
-                  rel="noopener noreferrer"
-                  target="_blank" className="inline-flex items-center gap-2 px-5 py-3.5 bg-white hover:bg-slate-100 text-slate-800 font-bold text-sm rounded-xl border border-slate-300 shadow-sm transition active:scale-95">
-                  <Navigation className="w-4 h-4 text-[#0E7490]" />
-                  <span>GET DIRECTIONS</span>
-                </TrackedLink>
-              </div>
-            </div>
+        <section className="band hours">
+          <div className="wrap directory__group">
+            <h2>Shop details</h2>
+            <dl>
+              <div><dt>Address</dt><dd>{settings.address}</dd></div>
+              <div><dt>Phone and WhatsApp</dt><dd>{settings.phone_display}</dd></div>
+              {groupedHours.length > 0 ? groupedHours.map((group) => (
+                <div key={group.label}><dt>{group.label}</dt><dd>{group.time}</dd></div>
+              )) : <div><dt>Hours</dt><dd>Confirm today’s hours before visiting.</dd></div>}
+              <div><dt>At the counter</dt><dd>Printing equipment and a NADRA e-Sahulat terminal</dd></div>
+              <div><dt>Find us online</dt><dd><a className="link" href={directionsUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps</a> <a className="link" href={gbpUrl} target="_blank" rel="noopener noreferrer">Google Business Profile</a></dd></div>
+            </dl>
           </div>
         </section>
-
-        {/* Core Principles */}
-        <section className="py-12 sm:py-16 bg-white border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-              <div className="lg:col-span-7 space-y-6">
-                <div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
-                    Printing and e-Sahulat in Akhtar Colony
-                  </h2>
-                </div>
-
-                <div className="space-y-3 pt-2">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="block text-sm font-bold text-slate-900">Printing equipment</strong>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="block text-sm font-bold text-slate-900">NADRA e-Sahulat terminal</strong>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-              {/* Right Column: Physical Entity Details */}
-              <div className="lg:col-span-5 space-y-4">
-                <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-sm">
-                  <h3 className="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-                    <MapPin className="w-5 h-5 text-[#0E7490]" />
-                    <span>Shop details</span>
-                  </h3>
-
-                  <div className="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
-                    <p>
-                      <strong>Address:</strong> {settings.address}
-                    </p>
-                    <p>
-                      <strong>Phone / WhatsApp:</strong> {settings.phone_display}
-                    </p>
-                    <p>
-                      <strong>Operating hours:</strong>{" "}
-                      {groupedHours.length > 0
-                        ? groupedHours.map((group) => group.label + ": " + group.time).join(" · ")
-                        : "Confirm today's hours before visiting."}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
-                    <a
-                      href={directionsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0E7490] hover:underline"
-                    >
-                      <Navigation className="w-3.5 h-3.5" />
-                      <span>Open on Google Maps</span>
-                    </a>
-
-                    {gbpUrl && (
-                      <a
-                        href={gbpUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 hover:text-slate-900"
-                      >
-                        <span>Google Business Profile</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-        </section>
-
       </main>
 
       <StitchFooter settings={settings} statusText={statusText} />

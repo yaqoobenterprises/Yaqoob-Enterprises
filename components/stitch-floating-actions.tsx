@@ -1,7 +1,7 @@
 import { Navigation, Phone } from "lucide-react";
 import { TrackedLink } from "@/components/tracked-link";
 import { BrandIcon } from "@/components/brand-icon";
-import { GOOGLE_BUSINESS_PROFILE_URL, SHOP_DIRECTIONS_URL } from "@/lib/business-links";
+import { SHOP_DIRECTIONS_URL } from "@/lib/business-links";
 import type { BusinessSettings } from "@/lib/types";
 
 interface StitchFloatingActionsProps {
@@ -17,13 +17,13 @@ export function StitchFloatingActions({ settings, whatsappMessage }: StitchFloat
   const directionsUrl = SHOP_DIRECTIONS_URL;
 
   return (
-    <nav className="mobile-action-bar" aria-label="Quick contact actions">
-      <TrackedLink className="mobile-action-bar__secondary" href={`tel:${phone}`} eventName="call_click">
+    <nav className="press-bar" aria-label="Quick contact actions">
+      <TrackedLink className="press-bar__side" href={`tel:${phone}`} eventName="call_click">
         <Phone size={16} aria-hidden="true" />
         <span>Call</span>
       </TrackedLink>
       <TrackedLink
-        className="mobile-action-bar__primary"
+        className="press-bar__main"
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
@@ -33,7 +33,7 @@ export function StitchFloatingActions({ settings, whatsappMessage }: StitchFloat
         <span>WhatsApp</span>
       </TrackedLink>
       <TrackedLink
-        className="mobile-action-bar__secondary"
+        className="press-bar__side"
         href={directionsUrl}
         target="_blank"
         rel="noopener noreferrer"

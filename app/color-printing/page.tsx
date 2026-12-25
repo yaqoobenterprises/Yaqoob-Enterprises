@@ -1,16 +1,8 @@
 import { PrintingOrderDetails } from "@/components/printing-order-details";
-import styles from "@/components/printing-landing.module.css";
 import { PrintingServiceHero } from "@/components/printing-service-hero";
 import type { Metadata } from "next";
-import {
-  Palette,
-  CheckCircle2,
-  FileText,
-  Award,
-  Presentation,
-  FileCheck,
-  ChevronDown,
-} from "lucide-react";
+import { FaqList } from "@/components/press/faq-list";
+import { JobList, type JobItem } from "@/components/press/job-list";
 import { StitchHeader } from "@/components/stitch-header";
 import { StitchFooter } from "@/components/stitch-footer";
 import { StitchFloatingActions } from "@/components/stitch-floating-actions";
@@ -58,6 +50,15 @@ const COLOR_FAQS = [
     q: "Can I print just one or two color pages from a large document?",
     a: "Yes. Tell us which pages you need in color; we can print the rest in black-and-white.",
   },
+];
+
+const JOBS: JobItem[] = [
+  { title: "Certificates" },
+  { title: "Presentations" },
+  { title: "Assignments and projects" },
+  { title: "Colour forms" },
+  { title: "Colour photocopying" },
+  { title: "Office manuals" },
 ];
 
 export default async function ColorPrintingPage() {
@@ -124,7 +125,7 @@ export default async function ColorPrintingPage() {
   };
 
   return (
-    <div className="public-site public-site--service-landing min-h-screen bg-white text-slate-900 pb-20 md:pb-0">
+    <div className="press">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbsSchema) }}
@@ -141,113 +142,17 @@ export default async function ColorPrintingPage() {
       <StitchHeader settings={settings} statusText={statusText} />
 
       <main id="main-content">
-        {/* Page Hero */}
         <PrintingServiceHero
           settings={settings}
           title="Colour printing in Karachi"
           description="Colour documents, diagrams and presentations. Send your file and choose paper options from our rate list."
           whatsappUrl={whatsappUrl}
-          artworkLabel="Colour prints"
+          figure="color-printing"
+          ink="magenta"
         />
-
-        {/* Real Use Cases */}
-        <section className="py-12 sm:py-16 bg-white border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-10">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
-                Colour for your documents
-              </h2>
-            </div>
-
-            <div className={styles.tiles}>
-              <div className={styles.tile}>
-                <div className={styles.icon}>
-                  <Award className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Certificates
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <div className={styles.icon}>
-                  <Presentation className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Presentations
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <div className={styles.icon}>
-                  <FileText className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Assignments &amp; projects
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <div className={styles.icon}>
-                  <FileCheck className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Colour forms
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <div className={styles.icon}>
-                  <Palette className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Colour photocopying
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <div className={styles.icon}>
-                  <CheckCircle2 className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Office manuals
-                </h3>
-              </div>
-            </div>
-          </div>
-        </section>
-
+        <JobList title="Colour for your documents" items={JOBS} />
         <PrintingOrderDetails currentPath="/color-printing" />
-
-        {/* FAQs */}
-        <section className="py-12 bg-slate-50 border-b border-slate-200">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-                Colour printing questions
-              </h2>
-            </div>
-
-            <div className="space-y-3">
-              {COLOR_FAQS.map((faq, idx) => (
-                <details
-                  key={idx}
-                  className="group bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm"
-                >
-                  <summary className="flex items-center justify-between cursor-pointer list-none font-bold text-slate-900 text-sm sm:text-base">
-                    <span>{faq.q}</span>
-                    <span className="ml-4 shrink-0 w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 group-open:bg-slate-900 group-open:text-white transition">
-                      <ChevronDown className="w-4 h-4 transition-transform duration-200 group-open:rotate-180" />
-                    </span>
-                  </summary>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-3">
-                    {faq.a}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        <FaqList title="Questions about colour printing" items={COLOR_FAQS} />
       </main>
 
       <StitchFooter settings={settings} statusText={statusText} />

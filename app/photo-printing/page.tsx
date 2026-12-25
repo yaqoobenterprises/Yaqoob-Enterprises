@@ -1,14 +1,8 @@
 import Link from "next/link";
-import styles from "@/components/printing-landing.module.css";
 import { PrintingServiceHero } from "@/components/printing-service-hero";
 import type { Metadata } from "next";
-import {
-  Camera,
-  CheckCircle2,
-  Image as ImageIcon,
-  Sparkles,
-  ChevronDown,
-} from "lucide-react";
+import { FaqList } from "@/components/press/faq-list";
+import { JobList, type JobItem } from "@/components/press/job-list";
 import { StitchHeader } from "@/components/stitch-header";
 import { StitchFooter } from "@/components/stitch-footer";
 import { StitchFloatingActions } from "@/components/stitch-floating-actions";
@@ -56,6 +50,14 @@ const PHOTO_FAQS = [
     q: "Do you offer standard high-resolution photo prints for memories or frames?",
     a: "Yes. In addition to ID and passport photos, we produce standard photo prints on glossy and semi-gloss photo media for personal frames, certificates, and memory albums.",
   },
+];
+
+const JOBS: JobItem[] = [
+  { title: "White background" },
+  { title: "Blue background" },
+  { title: "Photo prints" },
+  { title: "Background editing" },
+  { title: "Photo sheets" },
 ];
 
 export default async function PhotoPrintingPage() {
@@ -122,7 +124,7 @@ export default async function PhotoPrintingPage() {
   };
 
   return (
-    <div className="public-site public-site--service-landing min-h-screen bg-white text-slate-900 pb-20 md:pb-0">
+    <div className="press">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbsSchema) }}
@@ -139,112 +141,22 @@ export default async function PhotoPrintingPage() {
       <StitchHeader settings={settings} statusText={statusText} />
 
       <main id="main-content">
-        {/* Page Hero */}
         <PrintingServiceHero
           settings={settings}
           title="Passport photos & photo prints"
           description="White or blue backgrounds, photo sheets and standard prints. Share your required size before ordering."
           whatsappUrl={whatsappUrl}
-          variant="photo"
-          artworkLabel="Photo prints"
           actionLabel="Ask about photos"
+          figure="photo-printing"
+          ink="cyan"
         />
-
-        {/* Services Grid */}
-        <section className="py-12 sm:py-16 bg-white border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-10">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-1">
-                Choose your photo format
-              </h2>
-            </div>
-
-            <div className={styles.tiles}>
-              <div className={styles.tile}>
-                <div className={styles.icon}>
-                  <Camera className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  White background
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <div className={styles.icon}>
-                  <Camera className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Blue background
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <div className={styles.icon}>
-                  <ImageIcon className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Photo prints
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <div className={styles.icon}>
-                  <Sparkles className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Background editing
-                </h3>
-              </div>
-
-              <div className={styles.tile}>
-                <div className={styles.icon}>
-                  <CheckCircle2 className="w-5 h-5" />
-                </div>
-                <h3 className="font-bold text-base text-slate-900 mb-1">
-                  Photo sheets
-                </h3>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <nav
-          className={`public-container ${styles.links}`}
-          aria-label="Photo printing options"
-        >
-          <Link href="/rates">Photo sizes &amp; rates</Link>
-          <Link href="/contact">Shop &amp; delivery</Link>
-        </nav>
-
-        {/* FAQs */}
-        <section className="py-12 bg-slate-50 border-b border-slate-200">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900">
-                Photo printing questions
-              </h2>
-            </div>
-
-            <div className="space-y-3">
-              {PHOTO_FAQS.map((faq, idx) => (
-                <details
-                  key={idx}
-                  className="group bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm"
-                >
-                  <summary className="flex items-center justify-between cursor-pointer list-none font-bold text-slate-900 text-sm sm:text-base">
-                    <span>{faq.q}</span>
-                    <span className="ml-4 shrink-0 w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 group-open:bg-slate-900 group-open:text-white transition">
-                      <ChevronDown className="w-4 h-4 transition-transform duration-200 group-open:rotate-180" />
-                    </span>
-                  </summary>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-3">
-                    {faq.a}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
+        <JobList title="Choose your photo format" items={JOBS}>
+          <p className="jobs__links">
+            <Link className="link" href="/rates">Photo sizes and rates</Link>
+            <Link className="link" href="/contact">Shop and delivery</Link>
+          </p>
+        </JobList>
+        <FaqList title="Questions about photos" items={PHOTO_FAQS} />
       </main>
 
       <StitchFooter settings={settings} statusText={statusText} />
