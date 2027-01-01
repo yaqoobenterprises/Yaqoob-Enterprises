@@ -34,6 +34,9 @@ const nextConfig: NextConfig = {
   },
   ...(process.env.VERCEL ? {} : { output: "standalone" }),
   poweredByHeader: false,
+  // The styles travel inside the page. As files of their own, one that came late on a weak
+  // connection showed customers a page without its design.
+  experimental: { inlineCss: true },
   images: {
     remotePatterns: [
       {

@@ -1,0 +1,16 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("../..");
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-brand-navy: #0B192C;
+  --color-brand-dark: #08121f;
+  --color-brand-teal: #0e7490;
+  --color-brand-tealDark: #155e75;
+  --color-brand-tealLight: #f0f9ff;
+  --color-brand-surface: #F8FAFC;
+  --color-brand-slateBg: #F1F5F9;
+  --color-brand-muted: #64748B;
+  --color-brand-border: #E2E8F0;
+}

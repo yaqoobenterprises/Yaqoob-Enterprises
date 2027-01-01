@@ -1,4 +1,26 @@
 /* Customer-facing print shop */
+
+/* Most customers are on Android, which has no Arial to stand in for Inter while it loads. This is Roboto
+   at the size of Inter, so that lines stay where they are when Inter arrives. */
+@font-face {
+  font-family: "Press on Android";
+  font-weight: 100 500;
+  src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 107.35%;
+  ascent-override: 90.24%;
+  descent-override: 22.47%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Press on Android";
+  font-weight: 600 900;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 108.86%;
+  ascent-override: 88.99%;
+  descent-override: 22.16%;
+  line-gap-override: 0%;
+}
+
 html:has(.press) {
   --shop-header-height: 4.65rem;
   --shop-bottom-inset: 0px;
@@ -37,7 +59,7 @@ html:has(.press) {
   min-height: 100vh;
   background: var(--paper);
   color: var(--key);
-  font-family: var(--font-press), "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-press), "Press on Android", "Helvetica Neue", Arial, sans-serif;
   font-size: 1rem;
   letter-spacing: -.006em;
   line-height: 1.6;

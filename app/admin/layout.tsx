@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 // The admin has its own look. Customers never download these files.
+import "./utilities.css";
 import "../brand.css";
 import "../design-system.css";
 import "../admin-shell.css";

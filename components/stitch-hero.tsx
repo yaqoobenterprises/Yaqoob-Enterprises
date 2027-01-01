@@ -1,5 +1,4 @@
 import Image from "next/image";
-import localFont from "next/font/local";
 import printStudy from "@/public/images/karachi-print-study.webp";
 import Link from "next/link";
 import { ArrowDown, Clock, MapPin, ShieldCheck, Truck } from "lucide-react";
@@ -9,19 +8,8 @@ import type { BusinessSettings } from "@/lib/types";
 import { DELIVERY_FEE, SMALL_JOB_TIME } from "@/lib/delivery";
 import { BrandIcon } from "./brand-icon";
 import { GoogleRatingLink } from "./google-reviews";
+import { SIGN_FONT } from "./sign-font";
 import { TrackedLink } from "./tracked-link";
-
-// Only these two words on the homepage use this face. To change them:
-// pyftsubset instrument-serif-italic.woff --text="print shop." --flavor=woff --output-file=app/fonts/print-shop.woff
-const signFont = localFont({
-  src: "../app/fonts/print-shop.woff",
-  weight: "400",
-  style: "italic",
-  // Next shares the CSS chunk with inner pages. Fetch only where the face is used.
-  preload: false,
-  display: "swap",
-  variable: "--font-sign",
-});
 
 interface StitchHeroProps {
   settings: BusinessSettings;
@@ -36,6 +24,7 @@ export function StitchHero({ settings, locationLabel }: StitchHeroProps) {
 
   return (
     <section id="hero-section" className="print-intro">
+      <style href="shop-sign" precedence="default">{SIGN_FONT}</style>
       <div className="wrap print-intro__grid">
         <div className="print-intro__copy">
           <div className="print-intro__top">
@@ -44,7 +33,7 @@ export function StitchHero({ settings, locationLabel }: StitchHeroProps) {
             </TrackedLink>
             <GoogleRatingLink />
           </div>
-          <h1>Your local <em className={signFont.variable}>print shop.</em></h1>
+          <h1>Your local <em>print shop.</em></h1>
           <p>Prints, photocopies, scans and passport photos.</p>
           <div className="print-intro__actions">
             <TrackedLink id="hero-whatsapp-cta" className="btn btn--key btn--big" eventName="whatsapp_click" href={order} target="_blank" rel="noopener noreferrer">

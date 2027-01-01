@@ -1,17 +1,9 @@
-@import "tailwindcss";
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+/* The utility classes are in admin/utilities.css: only the admin uses them, and customers would
+   carry them inside every page. Public pages have classes of their own (press.css). */
 
-@theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --color-brand-navy: #0B192C;
-  --color-brand-dark: #08121f;
-  --color-brand-teal: #0e7490;
-  --color-brand-tealDark: #155e75;
-  --color-brand-tealLight: #f0f9ff;
-  --color-brand-surface: #F8FAFC;
-  --color-brand-slateBg: #F1F5F9;
-  --color-brand-muted: #64748B;
-  --color-brand-border: #E2E8F0;
-}
 
 /* Custom Stitch Utility Behaviors */
 details summary::-webkit-details-marker {
@@ -31,3 +23,17 @@ details[open] summary svg.chevron-icon {
   color: #ffffff;
 }
 
+/* Words for screen readers only. */
+@layer utilities {
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}

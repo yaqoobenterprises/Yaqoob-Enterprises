@@ -1,23 +1,22 @@
 "use client";
 
+/** The last resort: it takes the place of the whole page, so it brings its own styles. */
+const text = { margin: 0, font: "16px/1.5 system-ui, sans-serif", color: "#475569" };
+
 export default function GlobalError(props: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-900 font-sans p-6">
-        <div className="max-w-md text-center bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
-          <h2 className="text-xl font-bold mb-2">Something went wrong</h2>
-          <p className="text-sm text-slate-600 mb-6">
-            An unexpected error occurred. Please try reloading the page.
-          </p>
-          {props.error?.digest ? (
-            <p className="text-xs text-slate-400 mb-4 font-mono">Error ID: {props.error.digest}</p>
-          ) : null}
+      <body style={{ margin: 0, minHeight: "100vh", display: "grid", placeItems: "center", padding: 24, boxSizing: "border-box", background: "#f8fafc" }}>
+        <div style={{ maxWidth: 448, padding: 32, textAlign: "center", background: "#fff", border: "1px solid #e2e8f0", borderRadius: 16 }}>
+          <h2 style={{ ...text, fontSize: 20, fontWeight: 700, color: "#0f172a" }}>Something went wrong</h2>
+          <p style={{ ...text, margin: "8px 0 24px" }}>An unexpected error occurred. Please try reloading the page.</p>
+          {props.error?.digest ? <p style={{ ...text, marginBottom: 16, fontSize: 13 }}>Error ID: {props.error.digest}</p> : null}
           <button
             onClick={() => props.reset()}
-            className="px-5 py-2.5 bg-slate-900 text-white text-sm font-semibold rounded-xl hover:bg-slate-800 transition cursor-pointer"
+            style={{ ...text, padding: "10px 20px", fontWeight: 600, color: "#fff", background: "#0f172a", border: 0, borderRadius: 12, cursor: "pointer" }}
             type="button"
           >
             Try again
